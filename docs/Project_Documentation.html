@@ -1,0 +1,1973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevOps Incident Helper - Complete Step-by-Step Guide</title>
+<style>
+:root{--blue:#1565c0;--green:#2e7d32;--orange:#ef6c00;--purple:#6a1b9a;--red:#c62828;--teal:#00838f;--pink:#ad1457;--indigo:#283593}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:"Segoe UI",Arial,sans-serif;margin:0;background:#eef2f7;color:#1f2937;line-height:1.55;font-size:15px}
+.wrap{max-width:1040px;margin:auto;padding:0 22px 60px}
+.cover{background:linear-gradient(135deg,#1565c0,#6a1b9a 55%,#ad1457);color:#fff;padding:64px 24px 54px;text-align:center}
+.cover h1{margin:0 0 10px;font-size:40px;letter-spacing:.5px}
+.cover p{margin:6px 0;font-size:18px;opacity:.95}
+.chips{margin-top:22px}
+.chips span{display:inline-block;background:#ffffff26;border:1px solid #ffffff55;border-radius:20px;padding:4px 14px;margin:4px;font-size:14px}
+h2,h3,h4{line-height:1.25}
+.card{background:#fff;border-radius:10px;padding:16px 22px;margin:18px 0;box-shadow:0 1px 4px #0002}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:10px}
+.legend div{padding:8px 12px;border-radius:8px;font-size:14px}
+.toc{columns:2;column-gap:30px;padding-left:18px;margin:6px 0}
+.toc li{margin:3px 0;break-inside:avoid}
+.toc a{color:var(--blue);text-decoration:none;font-weight:600}
+section.phase{margin-top:44px}
+.phase>h2{background:var(--c);color:#fff;padding:14px 20px;border-radius:10px;margin:0 0 12px;font-size:23px;break-after:avoid}
+.phase>.intro{border-left:6px solid var(--c);background:#fff;padding:10px 16px;border-radius:6px;margin:0 0 6px}
+.step{background:#fff;border-radius:10px;padding:14px 20px 8px;margin:16px 0;box-shadow:0 1px 4px #0002;border-top:5px solid var(--c)}
+.step>h3{margin:0 0 10px;font-size:18px;break-after:avoid}
+.n{display:inline-block;background:var(--c);color:#fff;border-radius:6px;padding:1px 9px;margin-right:8px;font-size:15px}
+.do,.why,.skip,.see,.tip,.warn{border-radius:8px;padding:8px 14px 8px;margin:10px 0;break-inside:avoid}
+.do::before,.why::before,.skip::before,.see::before,.tip::before,.warn::before{display:block;font-size:11.5px;font-weight:800;letter-spacing:1.2px;margin-bottom:2px}
+.do{background:#e3f2fd;border-left:6px solid var(--blue)}.do::before{content:"WHAT TO DO";color:var(--blue)}
+.why{background:#e8f5e9;border-left:6px solid var(--green)}.why::before{content:"WHY THIS STEP";color:var(--green)}
+.skip{background:#ffebee;border-left:6px solid var(--red)}.skip::before{content:"IF YOU SKIP IT";color:var(--red)}
+.see{background:#f3e5f5;border-left:6px solid var(--purple)}.see::before{content:"WHAT HAPPENS / WHAT YOU WILL SEE";color:var(--purple)}
+.tip{background:#e0f7fa;border-left:6px solid var(--teal)}.tip::before{content:"TIP";color:var(--teal)}
+.warn{background:#fff3e0;border-left:6px solid var(--orange)}.warn::before{content:"WARNING / KNOWN ISSUE";color:var(--orange)}
+.do p,.why p,.skip p,.see p,.tip p,.warn p{margin:3px 0}
+ul,ol{margin:4px 0 4px 0;padding-left:22px}
+li{margin:2px 0}
+pre{background:#0f172a;color:#e2e8f0;border-radius:8px;padding:11px 14px;margin:8px 0;font:13px/1.45 Consolas,"Courier New",monospace;white-space:pre-wrap;word-break:break-word;border-left:5px solid #38bdf8;break-inside:avoid}
+pre i{color:#86efac;font-style:normal}
+pre b{color:#fcd34d;font-weight:normal}
+pre.file{border-left-color:#f472b6}
+.fname{display:inline-block;background:#f472b6;color:#fff;font:bold 12px Consolas,monospace;padding:2px 10px;border-radius:6px 6px 0 0;margin-top:6px}
+.fname+pre{margin-top:0;border-top-left-radius:0}
+code{background:#eef2ff;color:#3730a3;border-radius:4px;padding:0 5px;font:13px Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:14px;background:#fff;break-inside:avoid}
+th{background:var(--c,#1565c0);color:#fff;text-align:left;padding:7px 10px}
+td{border-bottom:1px solid #e5e7eb;padding:6px 10px;vertical-align:top}
+tr:nth-child(even) td{background:#f8fafc}
+figure{margin:14px 0;background:#fff;border-radius:10px;padding:10px 12px 8px;box-shadow:0 1px 4px #0002;break-inside:avoid;text-align:center}
+figure svg,figure img{max-width:100%;height:auto}
+figcaption{font-size:13px;color:#555;margin-top:4px}
+figure img{border:1px solid #cfd8dc;border-radius:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pill{display:inline-block;border-radius:12px;padding:0 9px;font-size:12px;font-weight:700;color:#fff}
+.done{background:#2e7d32}.todo{background:#ef6c00}
+.footer{text-align:center;color:#667;margin-top:50px;font-size:13px}
+svg text{font-family:"Segoe UI",Arial,sans-serif}
+@media print{body{background:#fff}.wrap{padding:0}.cover{padding:40px 20px}section.phase{break-before:page}.card,.step{box-shadow:none;border:1px solid #ddd}}
+@page{margin:14mm 12mm}
+</style>
+</head>
+<body>
+<!-- shared arrow heads for all diagrams -->
+<svg width="0" height="0" style="position:absolute"><defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c62828"/></marker>
+</defs></svg>
+
+<div class="cover">
+  <h1>DevOps Incident Helper</h1>
+  <p><b>Complete step-by-step guide for a fresher</b> &mdash; from an empty folder to a working project</p>
+  <p>Store Orders Dashboard &rarr; Docker &rarr; GitHub Actions &rarr; AWS &rarr; Jenkins &rarr; Monitoring &rarr; AI agent</p>
+  <div class="chips">
+    <span>AWS</span><span>Linux</span><span>Docker</span><span>Terraform</span><span>GitHub Actions</span><span>Jenkins</span><span>Trivy</span><span>Nginx</span><span>Prometheus</span><span>Grafana</span><span>Ollama</span><span>Strands Agents</span><span>SNS</span><span>Lambda</span><span>S3</span>
+  </div>
+</div>
+
+<div class="wrap">
+
+<div class="card">
+<h2 style="margin-top:4px">How to read this guide</h2>
+<p>Every step has the same colour boxes, so you always know what you are looking at:</p>
+<div class="legend">
+  <div style="background:#e3f2fd;border-left:6px solid #1565c0"><b style="color:#1565c0">WHAT TO DO</b><br>The action, with exact commands</div>
+  <div style="background:#e8f5e9;border-left:6px solid #2e7d32"><b style="color:#2e7d32">WHY THIS STEP</b><br>The reason, in simple words</div>
+  <div style="background:#ffebee;border-left:6px solid #c62828"><b style="color:#c62828">IF YOU SKIP IT</b><br>What goes wrong without this step</div>
+  <div style="background:#f3e5f5;border-left:6px solid #6a1b9a"><b style="color:#6a1b9a">WHAT YOU WILL SEE</b><br>The result, so you know it worked</div>
+  <div style="background:#e0f7fa;border-left:6px solid #00838f"><b style="color:#00838f">TIP</b><br>A shortcut or good habit</div>
+  <div style="background:#fff3e0;border-left:6px solid #ef6c00"><b style="color:#ef6c00">WARNING</b><br>A known problem or a cost risk</div>
+</div>
+<p style="margin-top:12px">All commands are for <b>Ubuntu Linux (bash)</b>, on your laptop and on the server. Open a terminal with Ctrl+Alt+T. Black boxes are commands. Pink-tagged boxes are <b>files you create</b>.</p>
+
+<h3>Status of the files in this project</h3>
+<table style="--c:#1565c0">
+<tr><th>Part</th><th>Status</th></tr>
+<tr><td>Version 1 app, Dockerfile, Compose, CI pipeline, server script, Terraform (folder <code>Devops Project</code>)</td><td><span class="pill done">CREATED</span> app routes tested; Docker build, pipeline and Terraform not yet run</td></tr>
+<tr><td>Version 2, Jenkins, Nginx, monitoring, AI agent, SNS/Lambda/S3, scripts</td><td><span class="pill todo">YOU CREATE</span> the code is given in this guide, step by step. It is written carefully but <b>not yet tested</b>, so expect small fixes. That is normal and it is how you learn.</td></tr>
+</table>
+<div class="warn" style="margin-top:12px"><p><b>Be honest in interviews:</b> type the code yourself, run every step, and fix your own errors. Only put on your resume what you really built.</p></div>
+</div>
+
+<div class="card">
+<h2 style="margin-top:4px">Contents</h2>
+<ol class="toc">
+<li><a href="#p0">Phase 0 &ndash; The big picture and roadmap</a></li>
+<li><a href="#p1">Phase 1 &ndash; Prepare your laptop and accounts</a></li>
+<li><a href="#p2">Phase 2 &ndash; Run version 1 on your laptop</a></li>
+<li><a href="#p3">Phase 3 &ndash; Put the code on GitHub</a></li>
+<li><a href="#p4">Phase 4 &ndash; Docker Hub</a></li>
+<li><a href="#p5">Phase 5 &ndash; AWS server with Terraform</a></li>
+<li><a href="#p6">Phase 6 &ndash; Deploy v1 with GitHub Actions</a></li>
+<li><a href="#p7">Phase 7 &ndash; Version 2: branch, pull request, merge</a></li>
+<li><a href="#p8">Phase 8 &ndash; Deploy v2 with Jenkins + rollback</a></li>
+<li><a href="#p9">Phase 9 &ndash; Nginx</a></li>
+<li><a href="#p10">Phase 10 &ndash; Linux: health check, cron, logrotate, systemd</a></li>
+<li><a href="#p11">Phase 11 &ndash; Monitoring: Prometheus, Grafana</a></li>
+<li><a href="#p12">Phase 12 &ndash; AI agent: Ollama + Strands</a></li>
+<li><a href="#p13">Phase 13 &ndash; SNS, Lambda, S3 with Terraform</a></li>
+<li><a href="#p14">Phase 14 &ndash; Failure tests and the demo</a></li>
+<li><a href="#p15">Phase 15 &ndash; Finish: README, resume, interview, cleanup</a></li>
+<li><a href="#pa">Appendix &ndash; Errors, cheat sheets, final folder tree</a></li>
+</ol>
+</div>
+
+<!-- ============ PHASE 0 ============ -->
+<section class="phase" id="p0" style="--c:#283593">
+<h2>Phase 0 &ndash; The big picture and roadmap</h2>
+<div class="intro"><p><b>The problem this project solves:</b> when a server fails, an engineer must read thousands of log lines to find the cause. Your project <b>deploys an app automatically</b>, <b>watches it</b>, and when it fails, an <b>AI agent reads the logs and emails the likely cause and the fix command</b>. A human still checks the answer and runs the fix.</p></div>
+
+<figure>
+<svg viewBox="0 0 1000 540" width="100%" role="img" aria-label="Architecture overview">
+<rect x="0" y="0" width="1000" height="540" fill="#f8fafc" rx="10"/>
+<!-- lane A -->
+<rect x="20" y="40" width="170" height="70" rx="10" fill="#455a64"/><text x="105" y="72" fill="#fff" font-size="15" text-anchor="middle" font-weight="700">Your laptop</text><text x="105" y="93" fill="#cfd8dc" font-size="12" text-anchor="middle">VS Code + Git + Docker</text>
+<rect x="250" y="40" width="170" height="70" rx="10" fill="#1565c0"/><text x="335" y="72" fill="#fff" font-size="15" text-anchor="middle" font-weight="700">GitHub</text><text x="335" y="93" fill="#bbdefb" font-size="12" text-anchor="middle">code + Actions (CI)</text>
+<rect x="480" y="40" width="150" height="70" rx="10" fill="#0288d1"/><text x="555" y="72" fill="#fff" font-size="15" text-anchor="middle" font-weight="700">Docker Hub</text><text x="555" y="93" fill="#b3e5fc" font-size="12" text-anchor="middle">stores images</text>
+<rect x="250" y="150" width="170" height="60" rx="10" fill="#d84315"/><text x="335" y="177" fill="#fff" font-size="15" text-anchor="middle" font-weight="700">Jenkins</text><text x="335" y="196" fill="#ffccbc" font-size="12" text-anchor="middle">deploys v2 + rollback</text>
+<line x1="190" y1="75" x2="248" y2="75" stroke="#475569" stroke-width="2.5" marker-end="url(#ah)"/><text x="219" y="66" font-size="11" fill="#475569" text-anchor="middle">push</text>
+<line x1="420" y1="75" x2="478" y2="75" stroke="#475569" stroke-width="2.5" marker-end="url(#ah)"/><text x="449" y="66" font-size="11" fill="#475569" text-anchor="middle">push image</text>
+<line x1="555" y1="110" x2="420" y2="170" stroke="#475569" stroke-width="2" marker-end="url(#ah)" stroke-dasharray="5 4"/><text x="520" y="152" font-size="11" fill="#475569">image tag</text>
+<!-- server -->
+<rect x="660" y="20" width="325" height="250" rx="12" fill="#e8eaf6" stroke="#283593" stroke-width="3"/>
+<text x="822" y="44" font-size="15" font-weight="700" fill="#283593" text-anchor="middle">Docker host (AWS EC2 or laptop)</text>
+<rect x="675" y="56" width="145" height="38" rx="8" fill="#2e7d32"/><text x="747" y="80" fill="#fff" font-size="13" text-anchor="middle" font-weight="700">Nginx</text>
+<rect x="830" y="56" width="145" height="38" rx="8" fill="#00897b"/><text x="902" y="80" fill="#fff" font-size="13" text-anchor="middle" font-weight="700">Flask app</text>
+<rect x="675" y="104" width="145" height="38" rx="8" fill="#ef6c00"/><text x="747" y="128" fill="#fff" font-size="13" text-anchor="middle" font-weight="700">Prometheus</text>
+<rect x="830" y="104" width="145" height="38" rx="8" fill="#f9a825"/><text x="902" y="128" fill="#fff" font-size="13" text-anchor="middle" font-weight="700">Grafana</text>
+<rect x="675" y="152" width="145" height="38" rx="8" fill="#c62828"/><text x="747" y="176" fill="#fff" font-size="13" text-anchor="middle" font-weight="700">Alertmanager</text>
+<rect x="830" y="152" width="145" height="38" rx="8" fill="#6a1b9a"/><text x="902" y="176" fill="#fff" font-size="13" text-anchor="middle" font-weight="700">AI agent (Strands)</text>
+<rect x="830" y="200" width="145" height="38" rx="8" fill="#8e24aa"/><text x="902" y="224" fill="#fff" font-size="13" text-anchor="middle" font-weight="700">Ollama (AI model)</text>
+<text x="747" y="228" font-size="12" fill="#37474f" text-anchor="middle">Linux: cron, systemd,</text><text x="747" y="244" font-size="12" fill="#37474f" text-anchor="middle">logrotate, bash scripts</text>
+<line x1="630" y1="75" x2="658" y2="75" stroke="#475569" stroke-width="2.5" marker-end="url(#ah)"/>
+<path d="M335 40 L335 12 L800 12 L800 18" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ah)"/><text x="570" y="9" font-size="11" fill="#475569" text-anchor="middle">v1: Actions deploys over SSH</text>
+<path d="M420 180 L540 180 L540 215 L658 215" fill="none" stroke="#d84315" stroke-width="2.5" marker-end="url(#ah)"/><text x="380" y="235" font-size="11" fill="#d84315">v2: Jenkins deploys over SSH</text>
+<!-- lane B -->
+<text x="20" y="312" font-size="16" font-weight="700" fill="#c62828">When something fails:</text>
+<path d="M902 238 L902 300 L760 300 L760 336" fill="none" stroke="#c62828" stroke-width="2.5" marker-end="url(#ahr)"/>
+<rect x="680" y="338" width="160" height="56" rx="10" fill="#e91e63"/><text x="760" y="362" fill="#fff" font-size="15" text-anchor="middle" font-weight="700">AWS SNS</text><text x="760" y="381" fill="#f8bbd0" font-size="12" text-anchor="middle">carries the AI answer</text>
+<rect x="420" y="338" width="170" height="56" rx="10" fill="#c2185b"/><text x="505" y="362" fill="#fff" font-size="15" text-anchor="middle" font-weight="700">Email to you</text><text x="505" y="381" fill="#f8bbd0" font-size="12" text-anchor="middle">cause + evidence + fix</text>
+<rect x="680" y="440" width="160" height="56" rx="10" fill="#f57c00"/><text x="760" y="464" fill="#fff" font-size="15" text-anchor="middle" font-weight="700">AWS Lambda</text><text x="760" y="483" fill="#ffe0b2" font-size="12" text-anchor="middle">saves the report</text>
+<rect x="420" y="440" width="170" height="56" rx="10" fill="#558b2f"/><text x="505" y="464" fill="#fff" font-size="15" text-anchor="middle" font-weight="700">AWS S3</text><text x="505" y="483" fill="#dcedc8" font-size="12" text-anchor="middle">incident reports</text>
+<line x1="678" y1="366" x2="592" y2="366" stroke="#475569" stroke-width="2.5" marker-end="url(#ah)"/>
+<line x1="760" y1="394" x2="760" y2="438" stroke="#475569" stroke-width="2.5" marker-end="url(#ah)"/>
+<line x1="678" y1="468" x2="592" y2="468" stroke="#475569" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="20" y="340" width="360" height="150" rx="10" fill="#fff" stroke="#c62828" stroke-width="2"/>
+<text x="34" y="364" font-size="13" font-weight="700" fill="#c62828">Flow of a failure</text>
+<text x="34" y="386" font-size="12" fill="#37474f">1. Prometheus sees a rule break (app down, disk full)</text>
+<text x="34" y="406" font-size="12" fill="#37474f">2. Alertmanager calls the AI agent</text>
+<text x="34" y="426" font-size="12" fill="#37474f">3. Agent reads logs, asks Ollama for the cause</text>
+<text x="34" y="446" font-size="12" fill="#37474f">4. SNS emails you and Lambda saves the report</text>
+<text x="34" y="466" font-size="12" fill="#37474f">5. YOU check the answer and run the fix</text>
+</svg>
+<figcaption>Figure 0.1 &ndash; The whole project on one page. Top = how code gets deployed. Bottom = what happens when the app fails.</figcaption>
+</figure>
+
+<div class="card">
+<h3 style="margin-top:0">Roadmap: what you build, in this order</h3>
+<table style="--c:#283593">
+<tr><th>Phase</th><th>You build</th><th>Skill you can say in an interview</th><th>Time (2 h/day)</th></tr>
+<tr><td>1-2</td><td>Tools, accounts, app on laptop</td><td>Docker, Compose, Linux containers</td><td>2-3 days</td></tr>
+<tr><td>3-4</td><td>GitHub repo, Docker Hub</td><td>Git, image registry</td><td>1 day</td></tr>
+<tr><td>5</td><td>AWS server with Terraform</td><td>AWS EC2, IAM, Security Group, IaC</td><td>2 days</td></tr>
+<tr><td>6</td><td>Pipeline: build, scan, push, deploy</td><td>CI/CD, GitHub Actions, Trivy (DevSecOps)</td><td>2 days</td></tr>
+<tr><td>7</td><td>Version 2 with branch + pull request</td><td>Git workflow, code review, tags</td><td>2 days</td></tr>
+<tr><td>8</td><td>Jenkins deploy + rollback</td><td>Jenkins, pipeline as code, rollback</td><td>2-3 days</td></tr>
+<tr><td>9-10</td><td>Nginx, health check, cron, logrotate, systemd</td><td>Linux administration</td><td>2 days</td></tr>
+<tr><td>11</td><td>Prometheus, Grafana, alert rules</td><td>Monitoring and alerting</td><td>2-3 days</td></tr>
+<tr><td>12-13</td><td>AI agent, SNS, Lambda, S3</td><td>AIOps, serverless, AWS services</td><td>3-4 days</td></tr>
+<tr><td>14-15</td><td>Failure tests, README, video</td><td>Incident handling, documentation</td><td>2 days</td></tr>
+</table>
+<p>Total: about <b>3 weeks</b>. Do not skip ahead. Each phase proves that the one before it works.</p>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">Where each part runs (this keeps it free)</h3>
+<table style="--c:#283593">
+<tr><th>Place</th><th>What runs there</th><th>Why</th></tr>
+<tr><td><b>Your laptop</b></td><td>Everything: app, Nginx, Prometheus, Grafana, Ollama, AI agent, Jenkins</td><td>Free. The AI model needs about 4 GB memory, more than a free AWS server has</td></tr>
+<tr><td><b>AWS EC2 (small)</b></td><td>App + Nginx only. Deployed by Actions (v1) and Jenkins (v2)</td><td>Shows the real cloud deployment, and fits a 1 GB free-tier server</td></tr>
+<tr><td><b>AWS SNS, Lambda, S3</b></td><td>Email delivery and saved reports</td><td>Free at this tiny size</td></tr>
+</table>
+<div class="warn"><p>Cost safety: set the AWS budget alert in Phase 1, and run <code>terraform destroy</code> after every EC2 test. A stopped or forgotten server is the usual cause of a surprise bill.</p></div>
+</div>
+</section>
+
+<!-- ============ PHASE 1 ============ -->
+<section class="phase" id="p1" style="--c:#00695c">
+<h2>Phase 1 &ndash; Prepare your laptop and accounts</h2>
+<div class="intro"><p><b>Goal:</b> install every tool once and create every account, so later phases never stop for setup.</p></div>
+
+<div class="step">
+<h3><span class="n">1.1</span>Install the tools</h3>
+<div class="do"><p>Open a terminal (Ctrl+Alt+T) and install the tools with <code>apt</code>:</p>
+<pre><i># basic tools: Git, Python, curl, unzip, nano</i>
+sudo apt update
+sudo apt install -y git python3 python3-pip python3-venv curl unzip nano wget gnupg lsb-release
+
+<i># Docker Engine + Compose plugin (containers)</i>
+curl -fsSL https://get.docker.com | sudo sh
+sudo usermod -aG docker $USER      <i># lets you run docker without sudo</i>
+<i># now LOG OUT and log in again (or restart) so the group change works</i>
+
+<i># Terraform (creates AWS servers from code)</i>
+wget -O- https://apt.releases.hashicorp.com/gpg | sudo gpg --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg
+echo "deb [signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/hashicorp.list
+sudo apt update &amp;&amp; sudo apt install -y terraform
+
+<i># AWS command line</i>
+curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o awscliv2.zip
+unzip awscliv2.zip &amp;&amp; sudo ./aws/install
+
+<i># Editor (optional)</i>
+sudo snap install code --classic</pre>
+<p>Open a <b>new</b> terminal and check every tool:</p>
+<pre>git --version
+docker --version
+docker compose version
+python3 --version
+terraform --version
+aws --version
+docker run hello-world</pre></div>
+<div class="why"><p>One tool per job: Git stores code history, Docker runs containers, Python runs the app, Terraform builds AWS, AWS CLI lets Terraform log in.</p></div>
+<div class="skip"><p>A missing tool shows up later as "command not found" in the middle of a phase, and you lose your flow.</p></div>
+<div class="see"><p>Each command prints a version number, and <code>hello-world</code> prints "Hello from Docker!". If Docker says "permission denied", you have not logged out and in after the <code>usermod</code> line.</p></div>
+</div>
+
+<div class="step">
+<h3><span class="n">1.2</span>Create the accounts</h3>
+<div class="do"><table style="--c:#00695c">
+<tr><th>Account</th><th>Where</th><th>Used for</th></tr>
+<tr><td>GitHub</td><td>github.com</td><td>Code, pull requests, GitHub Actions</td></tr>
+<tr><td>Docker Hub</td><td>hub.docker.com</td><td>Stores your images</td></tr>
+<tr><td>AWS</td><td>aws.amazon.com</td><td>EC2, SNS, Lambda, S3 (needs a card for identity)</td></tr>
+<tr><td>An email address</td><td>Gmail is fine</td><td>Receives the AI incident emails</td></tr>
+</table>
+<p>Use a strong, different password for each, and turn on <b>two-factor login (MFA)</b> on all three.</p></div>
+<div class="why"><p>Real pipelines need a place to keep code (GitHub), images (Docker Hub) and servers (AWS).</p></div>
+<div class="skip"><p>Without MFA, one stolen password on AWS can mean a huge bill. Fresher accounts are a common target.</p></div>
+</div>
+
+<div class="step">
+<h3><span class="n">1.3</span>Set the AWS budget alert (do this on day one)</h3>
+<div class="do"><ol>
+<li>AWS Console &rarr; search <b>Billing and Cost Management</b> &rarr; <b>Budgets</b> &rarr; <b>Create budget</b>.</li>
+<li>Choose the template <b>Zero spend budget</b> (or a monthly budget of 1 USD).</li>
+<li>Enter your email &rarr; <b>Create budget</b>.</li>
+<li>Also open <b>Billing &rarr; Free Tier</b> and read what your account gets (hours or credits).</li>
+</ol></div>
+<div class="why"><p>AWS charges for anything you forget to turn off. The alert emails you the moment a cost appears.</p></div>
+<div class="skip"><p>You may find out about a forgotten server only when the month's bill arrives.</p></div>
+</div>
+
+<div class="step">
+<h3><span class="n">1.4</span>Never work as the AWS "root" user</h3>
+<div class="do"><p>The email and password you signed up with is the <b>root user</b>. Turn on MFA for it, then use it only for billing. In Phase 5 you create a normal IAM user for daily work.</p></div>
+<div class="why"><p>Root can do everything, including delete the account. A leaked root key is the worst case.</p></div>
+<div class="skip"><p>If an access key of the root user leaks to GitHub, bots can use it within minutes.</p></div>
+</div>
+</section>
+
+
+<!-- ============ PHASE 2 ============ -->
+<section class="phase" id="p2" style="--c:#2e7d32">
+<h2>Phase 2 &ndash; Run version 1 on your laptop</h2>
+<div class="intro"><p><b>Goal:</b> see the app working in a Docker container on your own machine before anything touches the cloud. Always make it work locally first.</p></div>
+
+<div class="step">
+<h3><span class="n">2.1</span>Understand the project files</h3>
+<div class="do"><p>Copy the project folder to your Ubuntu home as <code>~/devops-project</code> (USB drive or zip file), then open it in VS Code (<code>code ~/devops-project</code>). Read each file once.</p>
+<table style="--c:#2e7d32">
+<tr><th>File</th><th>Its job</th></tr>
+<tr><td><code>app/app.py</code></td><td>The Flask app: pages, database, <code>/health</code>, demo failure routes</td></tr>
+<tr><td><code>app/templates/index.html</code> and <code>app/static/style.css</code></td><td>The page you see in the browser</td></tr>
+<tr><td><code>app/requirements.txt</code></td><td>Python libraries the app needs (Flask, gunicorn)</td></tr>
+<tr><td><code>app/Dockerfile</code></td><td>Recipe to pack the app into an image</td></tr>
+<tr><td><code>docker-compose.yml</code></td><td>Says which containers to run, ports, volumes</td></tr>
+<tr><td><code>.github/workflows/ci.yml</code></td><td>The GitHub Actions pipeline</td></tr>
+<tr><td><code>terraform/main.tf</code></td><td>Creates the AWS server</td></tr>
+<tr><td><code>scripts/setup-server.sh</code></td><td>Installs Docker and gets the code on a new server</td></tr>
+<tr><td><code>.env.example</code>, <code>.gitignore</code></td><td>Settings template, and files Git must never upload</td></tr>
+</table></div>
+<div class="why"><p>You must be able to explain every file. Interviewers open your repo and ask "what does this do?".</p></div>
+<div class="skip"><p>You copy code you cannot explain, and the project hurts you in the interview.</p></div>
+</div>
+
+<div class="step">
+<h3><span class="n">2.2</span>Create your <code>.env</code> file</h3>
+<div class="do"><pre>cd ~/devops-project
+cp .env.example .env
+nano .env             <i># edit, then Ctrl+O, Enter, Ctrl+X</i></pre>
+<p>Change <code>DOCKERHUB_USER</code> to your Docker Hub username. Save.</p></div>
+<div class="why"><p>Settings that differ per person (like your username) live in <code>.env</code>. Compose reads it automatically.</p></div>
+<div class="skip"><p>Compose shows a warning that <code>DOCKERHUB_USER</code> is empty and the image name becomes invalid.</p></div>
+</div>
+
+<div class="step">
+<h3><span class="n">2.3</span>Build and start the container</h3>
+<div class="do"><pre>docker compose up --build</pre></div>
+<div class="why"><p><code>--build</code> builds the image from your Dockerfile, then Compose starts a container from it.</p></div>
+<div class="skip"><p>Without <code>--build</code> Compose tries to download an image that does not exist yet and fails.</p></div>
+<div class="see"><p>Docker runs the Dockerfile lines one by one: download Python image, install Flask, copy your code. At the end the log shows gunicorn starting. Open <b>http://localhost</b>:</p></div>
+<figure>
+<img src="data:image/png;base64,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" alt="Store Orders Dashboard version 1" width="760">
+<figcaption>Figure 2.1 &ndash; A real screenshot of version 1 running (green header, "v1" badge, summary cards, order table, failure-demo links).</figcaption>
+</figure>
+</div>
+
+<div class="step">
+<h3><span class="n">2.4</span>Test every feature and look inside the container</h3>
+<div class="do"><ol>
+<li>Add an order with the form. Click <b>Next step</b> and <b>Delete</b>.</li>
+<li>Open <code>http://localhost/health</code> and <code>http://localhost/api/orders</code>.</li>
+<li>In a second terminal:</li></ol>
+<pre>docker ps                       <i># running containers, and their health</i>
+docker logs incident-app        <i># the app's log lines (the AI agent will read these later)</i>
+docker compose restart          <i># restart: your orders are still there (volume)</i></pre>
+<p>Stop everything with <code>Ctrl+C</code>, then <code>docker compose down</code>.</p></div>
+<div class="why"><p>You learn the three commands you will use every day in support work: <code>docker ps</code>, <code>docker logs</code>, <code>docker compose</code>. Logs are the raw material of the AI agent.</p></div>
+<div class="skip"><p>When the AI agent later says "the log shows X", you will not know if that is true.</p></div>
+<div class="see"><p><code>docker ps</code> shows <code>incident-app</code> with status <b>Up ... (healthy)</b>. "Healthy" comes from the <code>HEALTHCHECK</code> line in the Dockerfile.</p></div>
+</div>
+
+<div class="step">
+<h3><span class="n">2.5</span>Try the failure routes once</h3>
+<div class="do"><pre>docker compose up -d
+<i># open these in the browser, then read the log:</i>
+<i># http://localhost/break/crash   -> kills one gunicorn worker</i>
+docker logs --tail 20 incident-app
+<i># http://localhost/break/clean   -> cleans up</i></pre></div>
+<div class="why"><p>These routes create real failures on purpose. Later your monitoring and AI agent must catch them.</p></div>
+<div class="see"><p>The log shows the worker exiting and gunicorn starting a new one. The page works again. It is a good example of a log you must learn to read. (To stop the whole container, use <code>docker stop incident-app</code>.)</p></div>
+</div>
+</section>
+
+<!-- ============ PHASE 3 ============ -->
+<section class="phase" id="p3" style="--c:#1565c0">
+<h2>Phase 3 &ndash; Put the code on GitHub</h2>
+<div class="intro"><p><b>Goal:</b> store the code online with history. GitHub Actions can only run from code that lives on GitHub.</p></div>
+
+<div class="step">
+<h3><span class="n">3.1</span>Create an empty repository</h3>
+<div class="do"><ol>
+<li>github.com &rarr; <b>New repository</b>.</li>
+<li>Name: <code>devops-incident-helper</code>. Visibility: <b>Public</b> (free Actions minutes, and recruiters can see it).</li>
+<li>Do <b>not</b> tick "Add README" or ".gitignore". Create.</li></ol></div>
+<div class="why"><p>Public repos get free CI minutes and work as your portfolio.</p></div>
+<div class="skip"><p>A README created on GitHub makes your first push fail with "unrelated histories".</p></div>
+</div>
+
+<div class="step">
+<h3><span class="n">3.2</span>Check nothing secret will be uploaded</h3>
+<div class="do"><pre>cd ~/devops-project
+cat .gitignore</pre>
+<p>Make sure <code>.env</code>, <code>*.pem</code> and <code>*.tfstate</code> are listed.</p></div>
+<div class="why"><p>Git uploads everything not ignored. A public repo is read by bots that look for keys.</p></div>
+<div class="skip"><p>An AWS key or <code>.pem</code> pushed once is stolen within minutes, even if you delete it later. Git history keeps it.</p></div>
+</div>
+
+<div class="step">
+<h3><span class="n">3.3</span>First commit and push</h3>
+<div class="do"><pre>git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+
+git init
+git add .
+git status                      <i># read the list: no .env, no .pem?</i>
+git commit -m "Version 1: orders dashboard with Docker, CI and Terraform"
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/devops-incident-helper.git
+git push -u origin main</pre>
+<p>Git asks for your GitHub username and a password. Use a <b>personal access token</b> as the password (GitHub &rarr; Settings &rarr; Developer settings &rarr; Personal access tokens &rarr; Tokens (classic) &rarr; Generate, tick <code>repo</code> and <code>workflow</code>), not your account password.</p></div>
+<div class="why"><p><code>git add</code> picks files, <code>git commit</code> saves a snapshot with a message, <code>git push</code> uploads it.</p></div>
+<div class="skip"><p>No commit, nothing to push. No message, nobody knows what changed.</p></div>
+<div class="see"><p>Refresh the GitHub page: your files appear. Under <b>Actions</b> you may see a failed run. That is expected, because the secrets are not added yet (Phase 6).</p></div>
+</div>
+</section>
+
+<!-- ============ PHASE 4 ============ -->
+<section class="phase" id="p4" style="--c:#0277bd">
+<h2>Phase 4 &ndash; Docker Hub</h2>
+<div class="intro"><p><b>Goal:</b> make a place where the pipeline stores images and the server downloads them.</p></div>
+
+<div class="step">
+<h3><span class="n">4.1</span>Create the image repository</h3>
+<div class="do"><p>hub.docker.com &rarr; <b>Repositories</b> &rarr; <b>Create repository</b> &rarr; name <code>incident-app</code>, visibility <b>Public</b>.</p></div>
+<div class="why"><p>The server will run <code>docker pull YOUR_USER/incident-app</code>. A public repo needs no login on the server.</p></div>
+<div class="skip"><p>A private repo means you must also log in to Docker Hub on the server and in Jenkins, which adds work and risk.</p></div>
+<div class="warn"><p>Never put secrets inside the image. Anyone can download a public image.</p></div>
+</div>
+
+<div class="step">
+<h3><span class="n">4.2</span>Create an access token (not your password)</h3>
+<div class="do"><p>Docker Hub &rarr; your avatar &rarr; <b>Account settings</b> &rarr; <b>Personal access tokens</b> &rarr; <b>Generate new token</b>. Name: <code>github-actions</code>. Permission: <b>Read &amp; Write</b>. Copy the token once and keep it ready for Phase 6. Do not save it in any file in the project.</p></div>
+<div class="why"><p>A token can be deleted anytime and limited to push images. Your password cannot be limited.</p></div>
+<div class="skip"><p>If you use your password and it leaks, the whole Docker Hub account is lost.</p></div>
+</div>
+</section>
+
+<!-- ============ PHASE 5 ============ -->
+<section class="phase" id="p5" style="--c:#ef6c00">
+<h2>Phase 5 &ndash; AWS server with Terraform</h2>
+<div class="intro"><p><b>Goal:</b> create an Ubuntu server on AWS by running code, not by clicking in the console. You can delete and rebuild it any time.</p></div>
+
+<div class="step">
+<h3><span class="n">5.1</span>Create an IAM user for Terraform</h3>
+<div class="do"><ol>
+<li>AWS Console (sign in as root) &rarr; <b>IAM</b> &rarr; <b>Users</b> &rarr; <b>Create user</b> &rarr; name <code>terraform-user</code>.</li>
+<li>Attach policy <b>AdministratorAccess</b> (acceptable for a personal learning account only; real companies give less).</li>
+<li>Open the user &rarr; <b>Security credentials</b> &rarr; <b>Create access key</b> &rarr; use case <b>CLI</b>. Download the key.</li></ol>
+<pre>aws configure
+<i># AWS Access Key ID:     paste the key id</i>
+<i># AWS Secret Access Key: paste the secret</i>
+<i># Default region name:   ap-south-1</i>
+<i># Default output format: json</i>
+aws sts get-caller-identity     <i># must show terraform-user</i></pre></div>
+<div class="why"><p>Terraform needs permission to create things. A separate user can be switched off without touching the root account.</p></div>
+<div class="skip"><p>Using root keys is dangerous. Using no keys makes Terraform fail with "no valid credential sources".</p></div>
+<div class="warn"><p>The access key is stored in <code>~/.aws/credentials</code>, outside the project, so Git never sees it. Delete the key when you finish the whole project.</p></div>
+</div>
+
+<div class="step">
+<h3><span class="n">5.2</span>Create the SSH key pair</h3>
+<div class="do"><p>AWS Console &rarr; region <b>Asia Pacific (Mumbai) ap-south-1</b> &rarr; <b>EC2</b> &rarr; <b>Key Pairs</b> &rarr; <b>Create key pair</b> &rarr; name <code>incident-key</code>, type RSA, format <code>.pem</code>. Move it out of Downloads, outside the project: <code>mkdir -p ~/.ssh &amp;&amp; mv ~/Downloads/incident-key.pem ~/.ssh/</code>. Then restrict who can read it:</p>
+<pre>chmod 400 ~/.ssh/incident-key.pem</pre></div>
+<div class="why"><p>The key pair is your login to the server. AWS keeps the public half; you keep the private <code>.pem</code>.</p></div>
+<div class="skip"><p>Without it you cannot log in to the server. If the <code>.pem</code> is readable by other users, SSH refuses it ("UNPROTECTED PRIVATE KEY FILE").</p></div>
+</div>
+
+<div class="step">
+<h3><span class="n">5.3</span>Read <code>terraform/main.tf</code> and create the server</h3>
+<div class="do"><p>The file has 5 blocks: provider (AWS, Mumbai), a data block (find the latest Ubuntu 22.04 image), a <b>security group</b> (firewall: port 80 for all, port 22 only for your IP), the <b>instance</b> (t3.micro, installs Docker on first boot) and an output (the public IP).</p>
+<pre><i># find your public IP</i>
+curl -s https://checkip.amazonaws.com
+
+cd ~/devops-project/terraform
+terraform init
+terraform plan  -var="key_name=incident-key" -var="my_ip=YOUR_IP/32"
+terraform apply -var="key_name=incident-key" -var="my_ip=YOUR_IP/32"
+<i># type yes when asked. At the end it prints server_ip</i></pre></div>
+<div class="why"><p><code>init</code> downloads the AWS plugin, <code>plan</code> shows what will be created without doing it, <code>apply</code> creates it. Because the server is code, you can repeat it exactly.</p></div>
+<div class="skip"><p>Clicking in the console works once, but you cannot repeat or delete it cleanly, and nobody can review it. Skipping <code>plan</code> removes your safety check.</p></div>
+<div class="see"><p>After about a minute you see <code>server_ip = "13.x.x.x"</code>. In the EC2 console the instance shows <b>Running</b>. Wait 2-3 minutes more for Docker to finish installing.</p></div>
+</div>
+
+<div class="step">
+<h3><span class="n">5.4</span>Log in to the server over SSH</h3>
+<div class="do"><pre>ssh -i ~/.ssh/incident-key.pem ubuntu@SERVER_IP
+<i># on the server:</i>
+docker --version
+exit</pre></div>
+<div class="why"><p>It proves the key, the firewall rule and the Docker install all work before you build a pipeline on top.</p></div>
+<div class="skip"><p>If the pipeline later fails, you will not know whether the server or the pipeline is the problem.</p></div>
+<div class="warn"><p>Cost: when you finish for the day run <code>terraform destroy</code> in the same folder. A running server uses free-tier hours or credits.</p></div>
+</div>
+</section>
+
+<!-- ============ PHASE 6 ============ -->
+<section class="phase" id="p6" style="--c:#6a1b9a">
+<h2>Phase 6 &ndash; Deploy version 1 with GitHub Actions</h2>
+<div class="intro"><p><b>Goal:</b> every <code>git push</code> automatically builds, scans, publishes and deploys the app. No manual copying.</p></div>
+
+<figure>
+<svg viewBox="0 0 1000 250" width="100%" role="img" aria-label="CI/CD pipeline v1">
+<rect width="1000" height="250" fill="#f8fafc" rx="10"/>
+<g font-size="13" font-weight="700" fill="#fff" text-anchor="middle">
+<rect x="15" y="40" width="110" height="60" rx="10" fill="#455a64"/><text x="70" y="66">git push</text><text x="70" y="86" font-size="11" font-weight="400">to main</text>
+<rect x="150" y="40" width="110" height="60" rx="10" fill="#1565c0"/><text x="205" y="66">Checkout</text><text x="205" y="86" font-size="11" font-weight="400">get the code</text>
+<rect x="285" y="40" width="110" height="60" rx="10" fill="#00897b"/><text x="340" y="66">Build</text><text x="340" y="86" font-size="11" font-weight="400">docker build</text>
+<rect x="420" y="40" width="110" height="60" rx="10" fill="#c62828"/><text x="475" y="66">Trivy scan</text><text x="475" y="86" font-size="11" font-weight="400">security holes?</text>
+<rect x="555" y="40" width="110" height="60" rx="10" fill="#0288d1"/><text x="610" y="66">Push</text><text x="610" y="86" font-size="11" font-weight="400">to Docker Hub</text>
+<rect x="690" y="40" width="130" height="60" rx="10" fill="#6a1b9a"/><text x="755" y="66">SSH deploy</text><text x="755" y="86" font-size="11" font-weight="400">pull + restart</text>
+<rect x="845" y="40" width="140" height="60" rx="10" fill="#ef6c00"/><text x="915" y="66">EC2 server</text><text x="915" y="86" font-size="11" font-weight="400">new version live</text>
+</g>
+<g stroke="#475569" stroke-width="2.5" marker-end="url(#ah)"><line x1="125" y1="70" x2="148" y2="70"/><line x1="260" y1="70" x2="283" y2="70"/><line x1="395" y1="70" x2="418" y2="70"/><line x1="530" y1="70" x2="553" y2="70"/><line x1="665" y1="70" x2="688" y2="70"/><line x1="820" y1="70" x2="843" y2="70"/></g>
+<line x1="475" y1="100" x2="475" y2="150" stroke="#c62828" stroke-width="2.5" marker-end="url(#ahr)"/>
+<rect x="355" y="152" width="240" height="56" rx="10" fill="#ffebee" stroke="#c62828" stroke-width="2"/>
+<text x="475" y="175" font-size="13" font-weight="700" fill="#c62828" text-anchor="middle">Critical issue found: STOP</text>
+<text x="475" y="195" font-size="12" fill="#c62828" text-anchor="middle">red cross on GitHub, nothing deployed</text>
+<text x="700" y="185" font-size="12" fill="#37474f">On a pull request only: Build + Trivy run.</text>
+<text x="700" y="203" font-size="12" fill="#37474f">Push and Deploy run only after merge to main.</text>
+</svg>
+<figcaption>Figure 6.1 &ndash; The version 1 pipeline in <code>.github/workflows/ci.yml</code>.</figcaption>
+</figure>
+
+<div class="step">
+<h3><span class="n">6.1</span>Add the four secrets to GitHub</h3>
+<div class="do"><p>Repo &rarr; <b>Settings</b> &rarr; <b>Secrets and variables</b> &rarr; <b>Actions</b> &rarr; <b>New repository secret</b>. Add:</p>
+<table style="--c:#6a1b9a">
+<tr><th>Name</th><th>Value</th></tr>
+<tr><td><code>DOCKERHUB_USER</code></td><td>your Docker Hub username</td></tr>
+<tr><td><code>DOCKERHUB_TOKEN</code></td><td>the token from Phase 4.2</td></tr>
+<tr><td><code>SERVER_IP</code></td><td>the <code>server_ip</code> from Terraform</td></tr>
+<tr><td><code>SERVER_SSH_KEY</code></td><td>run <code>cat ~/.ssh/incident-key.pem</code> and copy <b>everything</b> including the BEGIN and END lines</td></tr>
+</table></div>
+<div class="why"><p>The pipeline needs to log in to Docker Hub and to your server. Secrets are encrypted, and GitHub hides them in logs.</p></div>
+<div class="skip"><p>Writing them inside <code>ci.yml</code> makes them public. Missing secrets make the login steps fail with empty values.</p></div>
+</div>
+
+<div class="step">
+<h3><span class="n">6.2</span>Let GitHub reach the server on port 22</h3>
+<div class="warn"><p><b>Known issue:</b> the Terraform firewall opens SSH only to <b>your</b> IP, but GitHub Actions runs from changing GitHub IP addresses, so the deploy step would time out.</p></div>
+<div class="do"><p>For this learning project, open port 22 to everyone for the pipeline test. Login is still protected by the private key (Ubuntu on AWS has password login off):</p>
+<pre>cd ~/devops-project/terraform
+terraform apply -var="key_name=incident-key" -var="my_ip=0.0.0.0/0"</pre></div>
+<div class="why"><p>It lets the cloud pipeline log in. Be ready to explain the trade-off.</p></div>
+<div class="skip"><p>Without it, the "Deploy to server" step hangs and fails with "i/o timeout".</p></div>
+<div class="tip"><p>Interview answer: "In production I would use a self-hosted runner or AWS Systems Manager instead of opening SSH to the world. For a short-lived lab server I used key-only SSH and destroyed it the same day."</p></div>
+</div>
+
+<div class="step">
+<h3><span class="n">6.3</span>Prepare the server once</h3>
+<div class="do"><pre>ssh -i ~/.ssh/incident-key.pem ubuntu@SERVER_IP
+<i># on the server:</i>
+git clone https://github.com/YOUR_USERNAME/devops-incident-helper.git incident-helper
+cd incident-helper
+cp .env.example .env
+nano .env                       <i># set DOCKERHUB_USER, save with Ctrl+O, Enter, Ctrl+X</i>
+exit</pre></div>
+<div class="why"><p>The pipeline runs <code>git pull</code> and <code>docker compose</code> inside <code>~/incident-helper</code>, so the folder must exist first.</p></div>
+<div class="skip"><p>The deploy step fails with "No such file or directory".</p></div>
+</div>
+
+<div class="step">
+<h3><span class="n">6.4</span>Trigger the pipeline and watch it</h3>
+<div class="do"><pre>cd ~/devops-project
+git commit --allow-empty -m "Trigger first pipeline run"
+git push</pre>
+<p>GitHub &rarr; <b>Actions</b> tab &rarr; click the running workflow &rarr; click the <b>build</b> job and open each step to read its log.</p></div>
+<div class="why"><p>Watching the logs is how you learn what each step does and how to read a failure.</p></div>
+<div class="see"><p>Green ticks on every step. Docker Hub now shows an image tagged with the commit ID and <code>latest</code>. Open <code>http://SERVER_IP</code> and your dashboard (green, "v1") is live on AWS.</p></div>
+<div class="tip"><p>Red cross? Click the failed step and read the last 20 lines. Common causes: wrong secret name, wrong Docker Hub username, port 22 closed. See the Appendix.</p></div>
+</div>
+
+<div class="step">
+<h3><span class="n">6.5</span>Practise "updating code": change something and push</h3>
+<div class="do"><p>Edit <code>app/templates/index.html</code>: change the text <code>Demo data only.</code> to <code>Demo data only (deployed by CI).</code>. Then:</p>
+<pre>git add .
+git commit -m "Change footer text"
+git push</pre>
+<p>Watch Actions run again. Refresh the server page after the green tick.</p></div>
+<div class="why"><p>This is the daily loop of a DevOps team: change, push, pipeline, live. You see that no one logs in to the server to copy files.</p></div>
+<div class="skip"><p>You would still be deploying by hand, which is slow and causes mistakes.</p></div>
+</div>
+
+<div class="step">
+<h3><span class="n">6.6</span>Practise a failing pipeline</h3>
+<div class="do"><p>Break the Dockerfile on purpose: change <code>COPY app.py .</code> to <code>COPY apx.py .</code> and push. The Build step turns red. Read the error ("file not found"), fix it, push again.</p></div>
+<div class="why"><p>Reading a red pipeline and fixing it is half of a DevOps job.</p></div>
+<div class="see"><p>The server keeps running the <b>old</b> working version, because the Deploy step never ran. This is the safety of a pipeline.</p></div>
+</div>
+
+<div class="step">
+<h3><span class="n">6.7</span>Tag the release</h3>
+<div class="do"><pre>git tag v1.0.0
+git push origin v1.0.0</pre></div>
+<div class="why"><p>A tag is a permanent name for one exact version of the code. You will return to <code>v1.0.0</code> for the rollback in Phase 8.</p></div>
+<div class="skip"><p>"Go back to the old version" would mean searching through commit IDs.</p></div>
+<div class="see"><p>GitHub &rarr; <b>Releases / Tags</b> shows <code>v1.0.0</code>.</p></div>
+</div>
+</section>
+
+
+<!-- ============ PHASE 7 ============ -->
+<section class="phase" id="p7" style="--c:#ad1457">
+<h2>Phase 7 &ndash; Version 2: branch, pull request, merge</h2>
+<div class="intro"><p><b>Goal:</b> learn how real teams change code safely. You never edit <code>main</code> directly. You work on a <b>branch</b>, open a <b>pull request (PR)</b>, let the pipeline check it, then <b>merge</b>.</p></div>
+
+<figure>
+<svg viewBox="0 0 1000 260" width="100%" role="img" aria-label="Git branch flow">
+<rect width="1000" height="260" fill="#f8fafc" rx="10"/>
+<line x1="40" y1="70" x2="960" y2="70" stroke="#2e7d32" stroke-width="5"/>
+<text x="40" y="45" font-size="14" font-weight="700" fill="#2e7d32">main (always working)</text>
+<g fill="#2e7d32"><circle cx="90" cy="70" r="11"/><circle cx="250" cy="70" r="11"/><circle cx="820" cy="70" r="13" fill="#ad1457"/></g>
+<rect x="55" y="92" width="70" height="26" rx="6" fill="#2e7d32"/><text x="90" y="110" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">v1.0.0</text>
+<text x="250" y="102" font-size="11" fill="#37474f" text-anchor="middle">fix text</text>
+<rect x="780" y="92" width="80" height="26" rx="6" fill="#ad1457"/><text x="820" y="110" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">v2.0.0</text>
+<text x="915" y="108" font-size="11" fill="#37474f" text-anchor="middle">merge commit</text>
+<path d="M250 70 C 290 70, 300 180, 350 180 L 640 180 C 700 180, 720 70, 820 70" fill="none" stroke="#1565c0" stroke-width="5"/>
+<text x="360" y="205" font-size="14" font-weight="700" fill="#1565c0">feature/search-and-metrics</text>
+<g fill="#1565c0"><circle cx="420" cy="180" r="10"/><circle cx="520" cy="180" r="10"/><circle cx="610" cy="180" r="10"/></g>
+<text x="420" y="160" font-size="11" fill="#37474f" text-anchor="middle">search box</text><text x="520" y="160" font-size="11" fill="#37474f" text-anchor="middle">/metrics</text><text x="610" y="160" font-size="11" fill="#37474f" text-anchor="middle">blue header</text>
+<rect x="655" y="120" width="175" height="40" rx="8" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/><text x="742" y="137" font-size="12" font-weight="700" fill="#ef6c00" text-anchor="middle">Pull request</text><text x="742" y="152" font-size="11" fill="#ef6c00" text-anchor="middle">build + Trivy must be green</text>
+<text x="40" y="245" font-size="12" fill="#546e7a">git checkout -b  &rarr;  git commit  &rarr;  git push  &rarr;  Pull request  &rarr;  review  &rarr;  merge  &rarr;  git tag</text>
+</svg>
+<figcaption>Figure 7.1 &ndash; How a change travels from a branch to <code>main</code>.</figcaption>
+</figure>
+
+<div class="step">
+<h3><span class="n">7.1</span>Create the branch</h3>
+<div class="do"><pre>cd ~/devops-project
+git checkout main
+git pull
+git checkout -b feature/search-and-metrics
+git branch                      <i># the * shows the branch you are on</i></pre></div>
+<div class="why"><p>A branch is your private copy of the code. You can break it freely, and <code>main</code> (the live version) stays safe.</p></div>
+<div class="skip"><p>Editing <code>main</code> directly pushes half-finished work to production through the pipeline.</p></div>
+</div>
+
+<div class="step">
+<h3><span class="n">7.2</span>Write the version 2 code</h3>
+<p>Version 2 adds a <b>search box</b>, a <b>status filter</b>, a <b>/metrics</b> route for Prometheus, and a <b>blue</b> header so you can see which version is live.</p>
+
+<div class="fname">app/app.py &ndash; change 1: add Response to the import</div>
+<pre class="file">from flask import Flask, Response, jsonify, redirect, render_template, request, url_for</pre>
+
+<div class="fname">app/app.py &ndash; change 2: replace the whole index() function</div>
+<pre class="file">@app.route("/")
+def index():
+    q = request.args.get("q", "").strip()
+    status = request.args.get("status", "")
+
+    db = get_db()
+    sql = "SELECT * FROM orders WHERE 1=1"
+    params = []
+    if q:
+        sql += " AND customer LIKE ?"
+        params.append("%" + q + "%")
+    if status in STATUSES:
+        sql += " AND status = ?"
+        params.append(status)
+    sql += " ORDER BY id DESC"
+    orders = db.execute(sql, params).fetchall()
+    all_orders = db.execute("SELECT status, total FROM orders").fetchall()
+    db.close()
+
+    summary = {s: sum(1 for o in all_orders if o["status"] == s) for s in STATUSES}
+    revenue = sum(o["total"] for o in all_orders)
+    return render_template(
+        "index.html",
+        orders=orders,
+        total_count=len(all_orders),
+        summary=summary,
+        revenue=revenue,
+        version=VERSION,
+        break_enabled=ENABLE_BREAK,
+        q=q,
+        status=status,
+        statuses=STATUSES,
+    )</pre>
+
+<div class="fname">app/app.py &ndash; change 3: add the /metrics route (after /health)</div>
+<pre class="file">def data_dir_bytes():
+    """Total size of the files in the data folder."""
+    total = 0
+    for name in os.listdir(DATA_DIR):
+        total += os.path.getsize(os.path.join(DATA_DIR, name))
+    return total
+
+
+@app.route("/metrics")
+def metrics():
+    """Numbers in the text format that Prometheus reads."""
+    db = get_db()
+    rows = db.execute("SELECT status, COUNT(*) AS c FROM orders GROUP BY status").fetchall()
+    db.close()
+    lines = ["# HELP orders_total Orders by status", "# TYPE orders_total gauge"]
+    for r in rows:
+        lines.append('orders_total{status="%s"} %d' % (r["status"], r["c"]))
+    lines.append("# HELP app_data_bytes Size of the data folder in bytes")
+    lines.append("# TYPE app_data_bytes gauge")
+    lines.append("app_data_bytes %d" % data_dir_bytes())
+    return Response("\n".join(lines) + "\n", mimetype="text/plain")</pre>
+
+<div class="fname">app/templates/index.html &ndash; change 4: fix the total, add a search form (above the Orders table)</div>
+<pre class="file"><i>&lt;!-- in the cards: replace  {{ orders|length }}  with: --&gt;</i>
+{{ total_count }}
+
+<i>&lt;!-- inside the "Orders" box, right after the h2: --&gt;</i>
+&lt;form method="get" action="/" class="add" style="margin-bottom:10px"&gt;
+  &lt;input name="q" value="{{ q }}" placeholder="Search customer"&gt;
+  &lt;select name="status"&gt;
+    &lt;option value=""&gt;All statuses&lt;/option&gt;
+    {% for s in statuses %}
+    &lt;option value="{{ s }}" {% if s == status %}selected{% endif %}&gt;{{ s }}&lt;/option&gt;
+    {% endfor %}
+  &lt;/select&gt;
+  &lt;button type="submit"&gt;Search&lt;/button&gt;
+&lt;/form&gt;</pre>
+
+<div class="fname">app/static/style.css &ndash; change 5: blue header</div>
+<pre class="file">header { background: #1565c0; color: #fff; padding: 18px 28px; }
+.badge { background: #fff; color: #1565c0; border-radius: 12px; padding: 2px 10px; font-size: 14px; margin-left: 10px; }</pre>
+<div class="why"><p>The search and filter are the new "features". <code>/metrics</code> is what Prometheus will read in Phase 11. The blue colour makes version 2 obvious in a screenshot.</p></div>
+<div class="skip"><p>Without a visible change you cannot tell whether the new version or the old one is running.</p></div>
+</div>
+
+<div class="step">
+<h3><span class="n">7.3</span>Test it on your laptop first</h3>
+<div class="do"><pre>docker compose up --build -d
+<i># browser: http://localhost  (blue header, search works)</i>
+<i># browser: http://localhost/metrics  (lines like orders_total{status="Pending"} 1)</i>
+docker compose down</pre></div>
+<div class="why"><p>Finding a bug on your laptop takes a minute. Finding it after the pipeline took 5 minutes.</p></div>
+<div class="skip"><p>You waste pipeline runs and clutter the history with "fix" commits.</p></div>
+</div>
+
+<div class="step">
+<h3><span class="n">7.4</span>Update the pipeline so tags create versioned images</h3>
+<div class="do"><p>Jenkins will take over deployment in Phase 8, so the SSH deploy step is <b>removed</b>, and a step is added that tags the image with the release name (for example <code>v2.0.0</code>). Replace <code>.github/workflows/ci.yml</code> with:</p>
+<div class="fname">.github/workflows/ci.yml (version 2)</div>
+<pre class="file">name: CI - build, scan, push
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      IMAGE: ${{ secrets.DOCKERHUB_USER }}/incident-app
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build image
+        run: docker build -t $IMAGE:${{ github.sha }} ./app
+
+      - name: Scan image with Trivy
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: ${{ env.IMAGE }}:${{ github.sha }}
+          severity: CRITICAL
+          ignore-unfixed: true
+          exit-code: 1
+
+      - name: Login to Docker Hub
+        if: github.event_name == 'push'
+        run: echo "${{ secrets.DOCKERHUB_TOKEN }}" | docker login -u "${{ secrets.DOCKERHUB_USER }}" --password-stdin
+
+      - name: Push image
+        if: github.event_name == 'push'
+        run: |
+          docker tag $IMAGE:${{ github.sha }} $IMAGE:latest
+          docker push $IMAGE:${{ github.sha }}
+          docker push $IMAGE:latest
+
+      - name: Push version tag (only for tags like v2.0.0)
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          docker tag $IMAGE:${{ github.sha }} $IMAGE:${{ github.ref_name }}
+          docker push $IMAGE:${{ github.ref_name }}</pre></div>
+<div class="why"><p>Build and test stay in GitHub Actions (CI). Deployment moves to Jenkins (CD). A clear split of jobs is easy to explain.</p></div>
+<div class="skip"><p>If both tools deploy, they fight each other and you cannot tell which version is live.</p></div>
+</div>
+
+<div class="step">
+<h3><span class="n">7.5</span>Commit, push the branch, open a pull request</h3>
+<div class="do"><pre>git status
+git diff                        <i># read exactly what you changed</i>
+git add .
+git commit -m "Add search, status filter, /metrics and blue header"
+git push -u origin feature/search-and-metrics</pre>
+<ol><li>GitHub shows a yellow banner &rarr; click <b>Compare &amp; pull request</b>.</li>
+<li>Title: "Version 2: search, filter and metrics". Describe what changed. Click <b>Create pull request</b>.</li>
+<li>Wait for the checks at the bottom of the PR: <b>build</b> must turn green.</li>
+<li>Open the <b>Files changed</b> tab: that is the code review view (green = added, red = removed).</li></ol></div>
+<div class="why"><p>The PR is where a teammate reviews the change and the pipeline checks it <b>before</b> it reaches <code>main</code>. On a PR only Build and Trivy run, so nothing is pushed or deployed.</p></div>
+<div class="skip"><p>Bugs and security problems reach <code>main</code> with no check and no second pair of eyes.</p></div>
+<div class="see"><p>A green tick "All checks have passed". Try making Trivy or the build fail on a PR once, and see the red cross block the merge button.</p></div>
+</div>
+
+<div class="step">
+<h3><span class="n">7.6</span>Merge and tag version 2</h3>
+<div class="do"><p>Click <b>Merge pull request</b> &rarr; <b>Confirm</b>. Then on your laptop:</p>
+<pre>git checkout main
+git pull
+git log --oneline -5            <i># see your commits and the merge</i>
+git tag v2.0.0
+git push origin v2.0.0</pre></div>
+<div class="why"><p>Merging moves the tested code into <code>main</code>. The tag <code>v2.0.0</code> makes the pipeline publish an image named <code>incident-app:v2.0.0</code>, the exact name Jenkins will deploy.</p></div>
+<div class="skip"><p>Without the tag there is no stable name for the version, so rollback to a known version is hard.</p></div>
+<div class="see"><p>Actions runs twice (once for the merge, once for the tag). Docker Hub &rarr; <code>incident-app</code> &rarr; Tags now lists <code>v2.0.0</code>. The server is <b>not</b> updated yet (Jenkins does that).</p></div>
+</div>
+
+<div class="step">
+<h3><span class="n">7.7</span>Make an image called <code>v1.0.0</code> for the rollback test</h3>
+<div class="do"><p>When you tagged v1 in Phase 6, the old workflow did not build a <code>v1.0.0</code> image. Create it from the image that was built for that commit (the image tag is the commit ID):</p>
+<pre>sha=$(git rev-parse v1.0.0)
+docker login -u YOUR_DOCKERHUB_USER      <i># paste the access token as the password</i>
+docker pull YOUR_DOCKERHUB_USER/incident-app:$sha
+docker tag  YOUR_DOCKERHUB_USER/incident-app:$sha YOUR_DOCKERHUB_USER/incident-app:v1.0.0
+docker push YOUR_DOCKERHUB_USER/incident-app:v1.0.0</pre></div>
+<div class="why"><p>It teaches <code>docker tag</code> (one image, many names) and gives you an old version to roll back to.</p></div>
+<div class="skip"><p>The rollback in Phase 8 fails with "manifest unknown", because the tag does not exist.</p></div>
+</div>
+
+<div class="step">
+<h3><span class="n">7.8</span>Practice a merge conflict (very common interview question)</h3>
+<div class="do"><pre>git checkout main
+git checkout -b change-a
+<i># edit line 1 of README.md: write "AAA", then:</i>
+git commit -am "A" ; git push -u origin change-a
+
+git checkout main
+git checkout -b change-b
+<i># edit the same line 1 of README.md: write "BBB", then:</i>
+git commit -am "B" ; git push -u origin change-b</pre>
+<p>Open a PR for <code>change-a</code> and merge it. Open a PR for <code>change-b</code>: GitHub says <b>"This branch has conflicts"</b>. Click <b>Resolve conflicts</b>, keep the line you want (delete the <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code>, <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> marker lines), click <b>Mark as resolved</b>, then <b>Commit merge</b>.</p></div>
+<div class="why"><p>Two people editing the same line is normal in teams. You must be able to resolve it calmly.</p></div>
+<div class="see"><p>The marker lines show both versions side by side. After you keep one, the PR becomes mergeable.</p></div>
+</div>
+</section>
+
+<!-- ============ PHASE 8 ============ -->
+<section class="phase" id="p8" style="--c:#d84315">
+<h2>Phase 8 &ndash; Deploy version 2 with Jenkins, and roll back</h2>
+<div class="intro"><p><b>Goal:</b> use a second tool, Jenkins, for deployment. GitHub Actions builds and scans the image (CI). Jenkins deploys it with a health check and goes back automatically if the new version is broken (CD).</p></div>
+
+<figure>
+<svg viewBox="0 0 1000 270" width="100%" role="img" aria-label="Jenkins deploy flow">
+<rect width="1000" height="270" fill="#f8fafc" rx="10"/>
+<g font-size="13" font-weight="700" fill="#fff" text-anchor="middle">
+<rect x="15" y="40" width="150" height="64" rx="10" fill="#455a64"/><text x="90" y="68">You click</text><text x="90" y="88" font-size="11" font-weight="400">Build with Parameters</text>
+<rect x="195" y="40" width="150" height="64" rx="10" fill="#d84315"/><text x="270" y="68">Jenkins</text><text x="270" y="88" font-size="11" font-weight="400">runs the Jenkinsfile</text>
+<rect x="375" y="40" width="150" height="64" rx="10" fill="#6a1b9a"/><text x="450" y="68">SSH to EC2</text><text x="450" y="88" font-size="11" font-weight="400">with the stored key</text>
+<rect x="555" y="40" width="150" height="64" rx="10" fill="#0288d1"/><text x="630" y="68">deploy.sh</text><text x="630" y="88" font-size="11" font-weight="400">pull image, restart</text>
+<rect x="735" y="40" width="150" height="64" rx="10" fill="#00897b"/><text x="810" y="68">Health check</text><text x="810" y="88" font-size="11" font-weight="400">GET /health</text>
+</g>
+<g stroke="#475569" stroke-width="2.5" marker-end="url(#ah)"><line x1="165" y1="72" x2="193" y2="72"/><line x1="345" y1="72" x2="373" y2="72"/><line x1="525" y1="72" x2="553" y2="72"/><line x1="705" y1="72" x2="733" y2="72"/></g>
+<path d="M810 104 L810 150" stroke="#2e7d32" stroke-width="2.5" marker-end="url(#ah)" fill="none"/>
+<rect x="700" y="152" width="220" height="52" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/><text x="810" y="175" font-size="13" font-weight="700" fill="#2e7d32" text-anchor="middle">OK: new version is live</text><text x="810" y="194" font-size="12" fill="#2e7d32" text-anchor="middle">build is green</text>
+<path d="M880 104 C 960 140, 960 220, 560 228 L 330 228" stroke="#c62828" stroke-width="2.5" marker-end="url(#ahr)" fill="none"/>
+<rect x="60" y="196" width="270" height="62" rx="10" fill="#ffebee" stroke="#c62828" stroke-width="2"/><text x="195" y="220" font-size="13" font-weight="700" fill="#c62828" text-anchor="middle">FAILED: roll back automatically</text><text x="195" y="240" font-size="12" fill="#c62828" text-anchor="middle">previous tag is started again, build is red</text>
+<text x="360" y="160" font-size="12" fill="#37474f">Parameters: IMAGE_TAG (v2.0.0, v1.0.0 ...) and SERVER_IP</text>
+</svg>
+<figcaption>Figure 8.1 &ndash; The Jenkins deployment with an automatic rollback.</figcaption>
+</figure>
+
+<div class="step">
+<h3><span class="n">8.1</span>Start Jenkins in a container on your laptop</h3>
+<div class="do"><pre>docker run -d --name jenkins --restart unless-stopped \
+  -p 8080:8080 -p 50000:50000 \
+  -v jenkins_home:/var/jenkins_home \
+  jenkins/jenkins:lts-jdk17
+docker logs -f jenkins          <i># wait until you see "Jenkins is fully up and running", then Ctrl+C</i></pre></div>
+<div class="why"><p>Running Jenkins in Docker means no installation, and you can delete it cleanly. The <code>jenkins_home</code> volume keeps your jobs if the container restarts.</p></div>
+<div class="skip"><p>Without the volume, removing the container deletes every job and setting.</p></div>
+<div class="warn"><p>Jenkins needs about 1 GB of memory. Keep it on the laptop, not on the small EC2 server.</p></div>
+</div>
+
+<div class="step">
+<h3><span class="n">8.2</span>First-time setup</h3>
+<div class="do"><pre>docker exec jenkins cat /var/jenkins_home/secrets/initialAdminPassword</pre>
+<ol><li>Open <b>http://localhost:8080</b> and paste that password.</li>
+<li>Click <b>Install suggested plugins</b> and wait.</li>
+<li>Create your admin user. Then <b>Save and Finish</b>.</li></ol></div>
+<div class="why"><p>The first password proves you own the machine. The suggested plugins include Git and Pipeline, which you need.</p></div>
+<div class="skip"><p>Without the Pipeline plugin Jenkins cannot read a Jenkinsfile.</p></div>
+</div>
+
+<div class="step">
+<h3><span class="n">8.3</span>Install the SSH Agent plugin and add the server key</h3>
+<div class="do"><ol>
+<li><b>Manage Jenkins &rarr; Plugins &rarr; Available plugins</b> &rarr; search <code>SSH Agent</code> &rarr; install, tick restart if asked.</li>
+<li><b>Manage Jenkins &rarr; Credentials &rarr; System &rarr; Global credentials &rarr; Add Credentials</b>.</li>
+<li>Kind: <b>SSH Username with private key</b>. ID: <code>ec2-ssh-key</code>. Username: <code>ubuntu</code>. Private key: <b>Enter directly</b> &rarr; paste the whole <code>.pem</code> text. Create.</li></ol>
+<pre>docker exec jenkins ssh -V      <i># must print an OpenSSH version</i></pre></div>
+<div class="why"><p>Jenkins stores the key encrypted and hands it to the pipeline only while it runs. It never appears in the Jenkinsfile.</p></div>
+<div class="skip"><p>Without the credential, the SSH step fails with "Permission denied (publickey)". If <code>ssh -V</code> says "not found", the image needs the OpenSSH client; ask for help, it is a one-line custom image.</p></div>
+</div>
+
+<div class="step">
+<h3><span class="n">8.4</span>Write the deploy script and the Jenkinsfile</h3>
+<div class="do"><p>Create a branch <code>feature/jenkins</code> (as in Phase 7), add these two files, open a PR, merge it, and <b>pull on main</b>.</p>
+<div class="fname">scripts/deploy.sh (runs on the server)</div>
+<pre class="file">#!/bin/bash
+# Usage: bash scripts/deploy.sh IMAGE_TAG
+# Deploys an image tag. If the health check fails, goes back to the previous tag.
+
+TAG="$1"
+if [ -z "$TAG" ]; then
+  echo "Usage: deploy.sh IMAGE_TAG"
+  exit 1
+fi
+
+set_version() {
+  sed -i '/^IMAGE_TAG=/d;/^APP_VERSION=/d' .env
+  echo "IMAGE_TAG=$1" >> .env
+  echo "APP_VERSION=$1" >> .env
+  docker compose pull
+  docker compose up -d
+}
+
+# which version is running now?
+PREV=$(docker inspect --format '{{.Config.Image}}' incident-app 2>/dev/null | cut -d: -f2)
+echo "Running now: ${PREV:-nothing}. Deploying: $TAG"
+
+set_version "$TAG"
+
+sleep 15
+if curl -fs --max-time 5 http://localhost/health > /dev/null; then
+  echo "Health check OK - $TAG is live"
+else
+  echo "Health check FAILED"
+  if [ -n "$PREV" ]; then
+    echo "Rolling back to $PREV"
+    set_version "$PREV"
+  fi
+  exit 1
+fi</pre>
+<div class="fname">Jenkinsfile (in the project root)</div>
+<pre class="file">pipeline {
+    agent any
+
+    parameters {
+        string(name: 'IMAGE_TAG', defaultValue: 'v2.0.0', description: 'Docker Hub tag to deploy, for example v2.0.0 or v1.0.0')
+        string(name: 'SERVER_IP', defaultValue: '', description: 'Public IP of the EC2 server')
+    }
+
+    stages {
+        stage('Check input') {
+            steps {
+                script {
+                    if (!params.SERVER_IP) {
+                        error('Please give SERVER_IP')
+                    }
+                }
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                sshagent(credentials: ['ec2-ssh-key']) {
+                    sh """
+                      ssh -o StrictHostKeyChecking=no ubuntu@${params.SERVER_IP} \
+                        'cd ~/incident-helper &amp;&amp; git pull &amp;&amp; bash scripts/deploy.sh ${params.IMAGE_TAG}'
+                    """
+                }
+            }
+        }
+    }
+
+    post {
+        success { echo "Deployed ${params.IMAGE_TAG}" }
+        failure { echo 'Deploy failed. deploy.sh has already rolled back to the previous version.' }
+    }
+}</pre></div>
+<div class="why"><p>The Jenkinsfile is <b>pipeline as code</b>: the pipeline lives in Git, so it is reviewed and versioned like the app. <code>deploy.sh</code> keeps the real logic (deploy, health check, rollback) on the server where you can also run it by hand.</p></div>
+<div class="skip"><p>Without the health check a broken version stays live. Without the rollback you have to repair it by hand at night.</p></div>
+<div class="warn"><p><code>StrictHostKeyChecking=no</code> skips the "do you trust this server" question. It is fine for a lab server; in production you store the host key in <code>known_hosts</code>.</p></div>
+</div>
+
+<div class="step">
+<h3><span class="n">8.5</span>Create the Jenkins job</h3>
+<div class="do"><ol>
+<li><b>New Item</b> &rarr; name <code>deploy-incident-app</code> &rarr; <b>Pipeline</b> &rarr; OK.</li>
+<li>Section <b>Pipeline</b>: Definition = <b>Pipeline script from SCM</b>, SCM = <b>Git</b>.</li>
+<li>Repository URL = your GitHub repo URL. Branch = <code>*/main</code>. Script Path = <code>Jenkinsfile</code>. Save.</li></ol></div>
+<div class="why"><p>Jenkins now reads the Jenkinsfile from GitHub each time it runs, so changing the pipeline is a normal Git change.</p></div>
+<div class="skip"><p>If you paste the script into the job instead, it is not in Git and nobody can review it.</p></div>
+</div>
+
+<div class="step">
+<h3><span class="n">8.6</span>Deploy version 2</h3>
+<div class="do"><p>Click <b>Build with Parameters</b>. IMAGE_TAG = <code>v2.0.0</code>, SERVER_IP = your server IP &rarr; <b>Build</b>. Open the build &rarr; <b>Console Output</b>.</p></div>
+<div class="see"><p>You read: "Running now: ... Deploying: v2.0.0", the image download, "Health check OK - v2.0.0 is live", and <b>Finished: SUCCESS</b>. Open <code>http://SERVER_IP</code>: the header is now <b>blue</b> with the "v2.0.0" badge. Compare it with the green v1 you saw in Phase 6.</p></div>
+</div>
+
+<div class="step">
+<h3><span class="n">8.7</span>Roll back to version 1</h3>
+<div class="do"><p>Build with Parameters again with IMAGE_TAG = <code>v1.0.0</code>.</p></div>
+<div class="why"><p>Going back to a known good version takes one minute, with no code change. This is why every release has a tag.</p></div>
+<div class="see"><p>The page turns green "v1.0.0" again. Deploy <code>v2.0.0</code> again to return.</p></div>
+</div>
+
+<div class="step">
+<h3><span class="n">8.8</span>Test the automatic rollback with a broken release</h3>
+<div class="do"><ol><li>Branch <code>feature/broken</code>. In <code>app.py</code>, make <code>health()</code> return <code>return "broken", 500</code> as the first line. Open a PR and merge it.</li>
+<li>Tag it: <code>git tag v2.1.0</code> and <code>git push origin v2.1.0</code>. Wait for the pipeline to push the image.</li>
+<li>In Jenkins deploy <code>v2.1.0</code>.</li></ol></div>
+<div class="see"><p>The log says "Health check FAILED", then "Rolling back to v2.0.0", and the build is red. The site keeps working on v2.0.0. Revert the bad change afterwards (<code>git revert</code> in a new PR).</p></div>
+<div class="tip"><p>Say in the interview: "I tested the rollback by shipping a release with a failing health check on purpose."</p></div>
+</div>
+</section>
+
+<!-- ============ PHASE 9 ============ -->
+<section class="phase" id="p9" style="--c:#2e7d32">
+<h2>Phase 9 &ndash; Nginx (reverse proxy)</h2>
+<div class="intro"><p><b>Goal:</b> put Nginx in front of the app. Users talk to Nginx on port 80, and Nginx forwards to the app. The app port is no longer open to the world.</p></div>
+
+<div class="step">
+<h3><span class="n">9.1</span>Add the Nginx config and service</h3>
+<div class="do"><p>New branch <code>feature/nginx</code>. Create the file:</p>
+<div class="fname">nginx/default.conf</div>
+<pre class="file">server {
+    listen 80;
+
+    location / {
+        proxy_pass http://app:5000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+    }
+}</pre>
+<p>In <code>docker-compose.yml</code>, in the <code>app</code> service <b>replace</b> the <code>ports:</code> lines with <code>expose</code>, and add the <code>nginx</code> service:</p>
+<pre>  app:
+    ...
+    expose:
+      - "5000"                 <i># only other containers can reach the app now</i>
+
+  nginx:
+    image: nginx:alpine
+    container_name: incident-nginx
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - app
+    restart: unless-stopped</pre></div>
+<div class="why"><p>Real companies never expose the app server directly. Nginx is the one door: later it can add HTTPS, rate limits and caching. Inside Docker the app is reachable by its service name <code>app</code>.</p></div>
+<div class="skip"><p>The app server (gunicorn) faces the internet directly with no protection layer, and you cannot add HTTPS or limits in one place.</p></div>
+<div class="see"><p>Test on the laptop: <code>docker compose up -d --build</code>, then <code>http://localhost</code> works as before. If you add <code>:5000</code> to the address it no longer connects. <code>docker logs incident-nginx</code> shows each request line.</p></div>
+</div>
+
+<div class="step">
+<h3><span class="n">9.2</span>Merge and deploy with Jenkins</h3>
+<div class="do"><p>Open the PR, wait for green, merge, then run the Jenkins job again. <code>deploy.sh</code> does <code>git pull</code>, so the new <code>nginx</code> folder and compose file reach the server.</p></div>
+<div class="see"><p>On the server <code>docker ps</code> now lists two containers: <code>incident-app</code> and <code>incident-nginx</code>. The health check in <code>deploy.sh</code> already goes through Nginx.</p></div>
+</div>
+</section>
+
+<!-- ============ PHASE 10 ============ -->
+<section class="phase" id="p10" style="--c:#00838f">
+<h2>Phase 10 &ndash; Linux: health check, cron, logrotate, systemd</h2>
+<div class="intro"><p><b>Goal:</b> use the Linux tools every support engineer needs. Everything in this phase runs <b>on the server</b> (SSH in first).</p></div>
+
+<div class="step">
+<h3><span class="n">10.1</span>Learn the troubleshooting commands (practice on the server)</h3>
+<div class="do"><table style="--c:#00838f">
+<tr><th>Question</th><th>Command</th></tr>
+<tr><td>Is the disk full? Which folder is big?</td><td><code>df -h</code> then <code>sudo du -sh /var/lib/docker/* | sort -h</code></td></tr>
+<tr><td>How much memory is free?</td><td><code>free -m</code></td></tr>
+<tr><td>Which process uses the most CPU / memory?</td><td><code>top</code> (quit with q) or <code>ps aux --sort=-%mem | head</code></td></tr>
+<tr><td>Is something listening on port 80?</td><td><code>sudo ss -tulpn | grep :80</code></td></tr>
+<tr><td>Which containers run / died?</td><td><code>docker ps -a</code></td></tr>
+<tr><td>Why did a container die?</td><td><code>docker logs --tail 50 NAME</code> and <code>docker inspect NAME</code></td></tr>
+<tr><td>How much space do images and volumes use?</td><td><code>docker system df</code></td></tr>
+<tr><td>Search a log for errors</td><td><code>docker logs incident-app | grep -i error</code></td></tr>
+<tr><td>What did the Docker service log?</td><td><code>sudo journalctl -u docker --since "10 min ago"</code></td></tr>
+</table></div>
+<div class="why"><p>These are the first nine commands of any incident. The AI agent's tools do the same checks, so you can verify its answer by hand.</p></div>
+<div class="skip"><p>You cannot check the AI answer, and the interviewer's "disk is full, what do you do?" question stops you.</p></div>
+</div>
+
+<div class="step">
+<h3><span class="n">10.2</span>Health-check script and cron</h3>
+<div class="do"><div class="fname">scripts/health-check.sh</div>
+<pre class="file">#!/bin/bash
+# Checks the app and the disk and writes one line to a log file.
+LOG=/home/ubuntu/health-check.log
+NOW=$(date '+%Y-%m-%d %H:%M:%S')
+
+# 1. is the app answering?
+if curl -fs --max-time 5 http://localhost/health &gt; /dev/null; then
+  echo "$NOW OK app is healthy" &gt;&gt; $LOG
+else
+  echo "$NOW ERROR app is NOT answering on /health" &gt;&gt; $LOG
+  docker ps -a --filter name=incident-app --format '{{.Names}} {{.Status}}' &gt;&gt; $LOG
+fi
+
+# 2. is the disk almost full?
+USED=$(df / --output=pcent | tail -1 | tr -dc '0-9')
+if [ "$USED" -gt 85 ]; then
+  echo "$NOW WARNING disk is ${USED}% full" &gt;&gt; $LOG
+fi</pre>
+<p>Add it through Git (branch, PR, merge, Jenkins deploy), then on the server:</p>
+<pre>chmod +x ~/incident-helper/scripts/health-check.sh
+crontab -e                       <i># choose nano, add this line at the bottom:</i>
+*/5 * * * * /home/ubuntu/incident-helper/scripts/health-check.sh
+
+tail -f ~/health-check.log       <i># after 5 minutes you see an OK line</i></pre></div>
+<div class="why"><p>Cron runs the script every 5 minutes without you. It is a simple first alarm, written in Bash, and it works even if the big monitoring stack is down.</p></div>
+<div class="skip"><p>A failure at 3 AM is found only when a customer complains. Without <code>chmod +x</code> cron fails with "Permission denied".</p></div>
+<div class="see"><p>Run <code>docker stop incident-app</code>, wait 5 minutes: the log gets an ERROR line. Start it again with <code>docker start incident-app</code>.</p></div>
+</div>
+
+<div class="step">
+<h3><span class="n">10.3</span>logrotate: stop logs from filling the disk</h3>
+<div class="do"><pre>sudo nano /etc/logrotate.d/health-check</pre>
+<pre class="file">/home/ubuntu/health-check.log {
+    weekly
+    rotate 4
+    compress
+    missingok
+    notifempty
+    su ubuntu ubuntu
+}</pre>
+<pre>sudo logrotate -d /etc/logrotate.d/health-check    <i># -d = dry run, shows what it would do</i></pre>
+<p>Docker's own container logs are limited by the two lines <code>max-size: "10m"</code> and <code>max-file: "3"</code> already in your <code>docker-compose.yml</code>.</p></div>
+<div class="why"><p>A log file that grows forever is the most common reason a server disk fills up.</p></div>
+<div class="skip"><p>One day the disk is 100% full, the database cannot write, and the app crashes. It is the exact incident you will demo later.</p></div>
+</div>
+
+<div class="step">
+<h3><span class="n">10.4</span>systemd: start the app again after a reboot</h3>
+<div class="do"><pre>sudo nano /etc/systemd/system/incident.service</pre>
+<pre class="file">[Unit]
+Description=Incident helper containers
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=/home/ubuntu/incident-helper
+ExecStart=/usr/bin/docker compose up -d
+ExecStop=/usr/bin/docker compose down
+
+[Install]
+WantedBy=multi-user.target</pre>
+<pre>sudo systemctl daemon-reload
+sudo systemctl enable incident.service
+sudo systemctl status incident.service
+sudo reboot                      <i># log in again after a minute and run: docker ps</i></pre></div>
+<div class="why"><p>systemd is the Linux service manager. It brings your stack up in the right order at boot (after Docker). The version comes from <code>.env</code>, which <code>deploy.sh</code> keeps up to date.</p></div>
+<div class="skip"><p>After an AWS maintenance reboot the site stays down until someone notices. (The <code>restart: unless-stopped</code> line in Compose already helps, and systemd is the second layer.)</p></div>
+<div class="see"><p>After the reboot <code>docker ps</code> shows both containers running without you doing anything.</p></div>
+</div>
+</section>
+
+
+<!-- ============ PHASE 11 ============ -->
+<section class="phase" id="p11" style="--c:#e65100">
+<h2>Phase 11 &ndash; Monitoring: Prometheus, Alertmanager, Grafana</h2>
+<div class="intro"><p><b>Goal:</b> let the system watch itself. Prometheus collects numbers, rules decide what is "bad", Alertmanager sends the alert, Grafana draws graphs. This phase runs on your <b>laptop</b> (a small EC2 server has too little memory for everything).</p></div>
+
+<figure>
+<svg viewBox="0 0 1000 230" width="100%" role="img" aria-label="Monitoring flow">
+<rect width="1000" height="230" fill="#f8fafc" rx="10"/>
+<g font-size="13" font-weight="700" fill="#fff" text-anchor="middle">
+<rect x="20" y="20" width="150" height="46" rx="8" fill="#00897b"/><text x="95" y="48">Flask app /metrics</text>
+<rect x="20" y="82" width="150" height="46" rx="8" fill="#546e7a"/><text x="95" y="110">Node Exporter</text>
+<rect x="20" y="144" width="150" height="46" rx="8" fill="#455a64"/><text x="95" y="172">cAdvisor</text>
+<rect x="260" y="70" width="170" height="70" rx="10" fill="#e65100"/><text x="345" y="100">Prometheus</text><text x="345" y="120" font-size="11" font-weight="400">collects every 5-15 s</text>
+<rect x="520" y="70" width="150" height="70" rx="10" fill="#c62828"/><text x="595" y="100">Alertmanager</text><text x="595" y="120" font-size="11" font-weight="400">sends the alert</text>
+<rect x="760" y="70" width="150" height="70" rx="10" fill="#6a1b9a"/><text x="835" y="100">AI agent</text><text x="835" y="120" font-size="11" font-weight="400">POST /alert</text>
+<rect x="260" y="165" width="170" height="46" rx="8" fill="#f9a825"/><text x="345" y="193">Grafana (graphs)</text>
+</g>
+<g stroke="#475569" stroke-width="2.5" marker-end="url(#ah)" fill="none"><line x1="170" y1="43" x2="258" y2="90"/><line x1="170" y1="105" x2="258" y2="105"/><line x1="170" y1="167" x2="258" y2="125"/><line x1="430" y1="105" x2="518" y2="105"/><line x1="670" y1="105" x2="758" y2="105"/><line x1="345" y1="163" x2="345" y2="142"/></g>
+<text x="474" y="96" font-size="11" fill="#c62828" text-anchor="middle">rule broke</text>
+<text x="620" y="190" font-size="12" fill="#37474f">Rules: AppDown, DataDirBig, HighContainerMemory, DiskAlmostFull</text>
+</svg>
+<figcaption>Figure 11.1 &ndash; Who talks to whom in the monitoring stack.</figcaption>
+</figure>
+
+<div class="step">
+<h3><span class="n">11.1</span>Write the three config files</h3>
+<div class="do"><p>New branch <code>feature/monitoring</code>. Create a folder <code>monitoring</code> with:</p>
+<div class="fname">monitoring/prometheus.yml</div>
+<pre class="file">global:
+  scrape_interval: 15s
+
+rule_files:
+  - alerts.yml
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ['alertmanager:9093']
+
+scrape_configs:
+  - job_name: app
+    scrape_interval: 5s
+    static_configs:
+      - targets: ['app:5000']
+  - job_name: node
+    static_configs:
+      - targets: ['node-exporter:9100']
+  - job_name: cadvisor
+    static_configs:
+      - targets: ['cadvisor:8080']</pre>
+<div class="fname">monitoring/alerts.yml</div>
+<pre class="file">groups:
+  - name: incident-rules
+    rules:
+      - alert: AppDown
+        expr: up{job="app"} == 0
+        for: 30s
+        annotations:
+          summary: "The incident-app container is not answering"
+
+      - alert: DataDirBig
+        expr: app_data_bytes &gt; 500000000
+        for: 10s
+        annotations:
+          summary: "The app data folder is larger than 500 MB (disk is filling up)"
+
+      - alert: HighContainerMemory
+        expr: container_memory_usage_bytes{name="incident-app"} &gt; 200000000
+        for: 10s
+        annotations:
+          summary: "incident-app uses more than 200 MB of memory"
+
+      - alert: DiskAlmostFull
+        expr: (1 - node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"}) * 100 &gt; 85
+        for: 1m
+        annotations:
+          summary: "Server disk is more than 85% full"</pre>
+<div class="fname">monitoring/alertmanager.yml</div>
+<pre class="file">route:
+  receiver: ai-agent
+  group_wait: 10s
+  repeat_interval: 1h
+
+receivers:
+  - name: ai-agent
+    webhook_configs:
+      - url: http://agent:8000/alert</pre></div>
+<div class="why"><p>prometheus.yml says <b>what to collect</b>, alerts.yml says <b>what is bad</b>, alertmanager.yml says <b>who to tell</b>. <code>for: 30s</code> means the problem must last 30 seconds, so one slow moment does not wake you up.</p></div>
+<div class="skip"><p>Without rules, Prometheus only stores numbers and nobody is told when something breaks.</p></div>
+</div>
+
+<div class="step">
+<h3><span class="n">11.2</span>Add the services to <code>docker-compose.yml</code> with a profile</h3>
+<div class="do"><p>A <b>profile</b> keeps these containers off unless you ask for them, so Jenkins' deploy to the small EC2 server still starts only the app and Nginx. Add under <code>services:</code> (and <code>grafana-data:</code> under <code>volumes:</code>):</p>
+<pre>  prometheus:
+    image: prom/prometheus
+    container_name: incident-prometheus
+    profiles: ["monitoring"]
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.retention.time=1d"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+    ports:
+      - "9090:9090"
+
+  node-exporter:
+    image: prom/node-exporter
+    profiles: ["monitoring"]
+    pid: host
+    command: ["--path.rootfs=/host"]
+    volumes:
+      - /:/host:ro
+
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:latest
+    profiles: ["monitoring"]
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+
+  alertmanager:
+    image: prom/alertmanager
+    profiles: ["monitoring"]
+    volumes:
+      - ./monitoring/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+    ports:
+      - "9093:9093"
+
+  grafana:
+    image: grafana/grafana
+    profiles: ["monitoring"]
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana-data:/var/lib/grafana</pre>
+<p>Also add <code>mem_limit: 256m</code> to the <code>app</code> service (used in the memory test in Phase 14).</p></div>
+<div class="why"><p>Every exporter is a small helper: Node Exporter reports the machine (CPU, memory, disk), cAdvisor reports each container, the app reports its own numbers.</p></div>
+<div class="skip"><p>Without exporters Prometheus can see only the app, not the server or other containers.</p></div>
+<div class="warn"><p>On Ubuntu, Node Exporter and cAdvisor show your real machine and containers. If cAdvisor shows no <code>name</code> label, check the labels in Prometheus (step 11.3). If a container will not start because of a mount error, read the error text and adjust that mount line.</p></div>
+</div>
+
+<div class="step">
+<h3><span class="n">11.3</span>Start and verify</h3>
+<div class="do"><pre>docker compose --profile monitoring up -d --build
+docker ps</pre>
+<ol><li>Open <b>http://localhost:9090/targets</b>: every target must say <b>UP</b>.</li>
+<li>Open <b>http://localhost:9090/alerts</b>: the four rules are listed green.</li>
+<li>Type <code>app_data_bytes</code> in the query box &rarr; Execute: you get a number.</li>
+<li>Check the cAdvisor label: query <code>container_memory_usage_bytes{name="incident-app"}</code>. If it is empty, look at the labels of <code>container_memory_usage_bytes</code> and fix the rule's <code>name=</code>.</li></ol></div>
+<div class="why"><p>A target that is DOWN is the most common mistake. Check this page first, always.</p></div>
+<div class="skip"><p>A rule on a metric that does not exist never fires, so you think the system is healthy while it is blind.</p></div>
+</div>
+
+<div class="step">
+<h3><span class="n">11.4</span>Grafana dashboard</h3>
+<div class="do"><ol><li>Open <b>http://localhost:3000</b>, login <code>admin</code> / <code>admin</code>, set a new password.</li>
+<li><b>Connections &rarr; Data sources &rarr; Add &rarr; Prometheus</b> &rarr; URL <code>http://prometheus:9090</code> &rarr; <b>Save &amp; test</b>.</li>
+<li><b>Dashboards &rarr; New &rarr; Import</b> &rarr; ID <code>1860</code> (Node Exporter Full) &rarr; Load &rarr; pick the Prometheus data source &rarr; Import.</li></ol></div>
+<div class="why"><p>People understand a graph faster than a number. This is your screenshot for the README.</p></div>
+<div class="skip"><p>You can still see everything in Prometheus, but nobody wants to read raw queries in a demo.</p></div>
+</div>
+
+<div class="step">
+<h3><span class="n">11.5</span>Fire a real alert</h3>
+<div class="do"><pre>docker stop incident-app</pre>
+<p>Watch <code>http://localhost:9090/alerts</code>: <b>AppDown</b> goes Pending (yellow), then <b>Firing</b> (red) after 30 s. Open <code>http://localhost:9093</code> to see Alertmanager hold it. Then <code>docker start incident-app</code>.</p></div>
+<div class="see"><p>Alertmanager tries to call <code>http://agent:8000</code>, which does not exist yet, so you may see delivery errors in <code>docker logs</code> of the alertmanager container. That is fine. Phase 12 adds the agent.</p></div>
+</div>
+</section>
+
+<!-- ============ PHASE 12 ============ -->
+<section class="phase" id="p12" style="--c:#6a1b9a">
+<h2>Phase 12 &ndash; The AI agent: Ollama + Strands</h2>
+<div class="intro"><p><b>Goal:</b> when an alert arrives, an AI agent looks at the real server (logs, container state, disk, memory) and writes: <b>cause, evidence, fix command</b>. The agent only <b>suggests</b>. A human runs any fix.</p></div>
+
+<figure>
+<svg viewBox="0 0 1000 330" width="100%" role="img" aria-label="AI agent flow">
+<rect width="1000" height="330" fill="#f8fafc" rx="10"/>
+<rect x="20" y="30" width="180" height="60" rx="10" fill="#c62828"/><text x="110" y="58" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">Alertmanager</text><text x="110" y="76" fill="#ffcdd2" font-size="11" text-anchor="middle">"AppDown"</text>
+<rect x="290" y="20" width="420" height="270" rx="14" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="3"/>
+<text x="500" y="45" font-size="15" font-weight="700" fill="#6a1b9a" text-anchor="middle">Agent container (Python + Strands)</text>
+<rect x="310" y="60" width="380" height="40" rx="8" fill="#8e24aa"/><text x="500" y="85" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">1. returns at once, works in a background thread</text>
+<rect x="310" y="110" width="380" height="40" rx="8" fill="#7b1fa2"/><text x="500" y="135" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">2. asks the model: "what should I check?"</text>
+<rect x="310" y="160" width="380" height="64" rx="8" fill="#fff" stroke="#6a1b9a" stroke-width="2"/>
+<text x="500" y="180" fill="#6a1b9a" font-size="12" font-weight="700" text-anchor="middle">3. runs READ-ONLY tools</text>
+<text x="500" y="198" fill="#37474f" font-size="12" text-anchor="middle">get_container_logs   container_details   container_status</text>
+<text x="500" y="214" fill="#37474f" font-size="12" text-anchor="middle">check_disk   check_memory   (secrets are masked)</text>
+<rect x="310" y="234" width="380" height="42" rx="8" fill="#6a1b9a"/><text x="500" y="260" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">4. writes: cause + evidence + fix command</text>
+<rect x="780" y="40" width="200" height="60" rx="10" fill="#8e24aa"/><text x="880" y="66" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">Ollama</text><text x="880" y="84" fill="#e1bee7" font-size="11" text-anchor="middle">model llama3.2:3b</text>
+<rect x="780" y="140" width="200" height="60" rx="10" fill="#e91e63"/><text x="880" y="166" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">AWS SNS</text><text x="880" y="184" fill="#f8bbd0" font-size="11" text-anchor="middle">email + Lambda + S3</text>
+<rect x="780" y="240" width="200" height="60" rx="10" fill="#455a64"/><text x="880" y="266" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">YOU</text><text x="880" y="284" fill="#cfd8dc" font-size="11" text-anchor="middle">verify, then run the fix</text>
+<g stroke="#475569" stroke-width="2.5" marker-end="url(#ah)" fill="none"><line x1="200" y1="60" x2="288" y2="80"/><line x1="692" y1="125" x2="778" y2="75"/><line x1="692" y1="255" x2="778" y2="175" stroke="#e91e63"/><line x1="880" y1="200" x2="880" y2="238"/></g>
+<text x="20" y="200" font-size="12" fill="#37474f">Why step 1: Alertmanager waits only 10 s</text>
+<text x="20" y="218" font-size="12" fill="#37474f">for a reply, the small model needs 30-90 s.</text>
+</svg>
+<figcaption>Figure 12.1 &ndash; What happens inside the agent for each alert.</figcaption>
+</figure>
+
+<div class="step">
+<h3><span class="n">12.1</span>Add Ollama and download a model</h3>
+<div class="do"><p>New branch <code>feature/ai-agent</code>. Add to <code>docker-compose.yml</code> (and <code>ollama-data:</code> under <code>volumes:</code>):</p>
+<pre>  ollama:
+    image: ollama/ollama
+    container_name: incident-ollama
+    profiles: ["ai"]
+    volumes:
+      - ollama-data:/root/.ollama
+    restart: unless-stopped</pre>
+<pre>docker compose --profile ai up -d ollama
+docker compose exec ollama ollama pull llama3.2:3b      <i># about 2 GB download</i>
+docker compose exec ollama ollama run llama3.2:3b "Say hello in 5 words"</pre></div>
+<div class="why"><p>Ollama runs an open AI model on your own machine: free, and your logs never leave it. <code>llama3.2:3b</code> is small enough for a laptop and supports <b>tool calling</b>, which an agent needs.</p></div>
+<div class="skip"><p>Without a model the agent has no brain. A model without tool support cannot call your checks (for example <code>phi3</code>).</p></div>
+<div class="warn"><p>You need about 4 GB of free memory (check with <code>free -m</code>; 8 GB of RAM in total is comfortable). Answers take 30-90 s on a CPU. Note your real times for the README.</p></div>
+</div>
+
+<div class="step">
+<h3><span class="n">12.2</span>Write the agent</h3>
+<div class="do"><p>Create the folder <code>agent</code> with three files.</p>
+<div class="fname">agent/requirements.txt</div>
+<pre class="file">strands-agents[ollama]
+flask
+docker
+boto3</pre>
+<div class="fname">agent/Dockerfile</div>
+<pre class="file">FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY agent.py .
+CMD ["python", "agent.py"]</pre>
+<div class="fname">agent/agent.py</div>
+<pre class="file">"""AI incident agent.
+
+Alertmanager calls POST /alert. The agent uses read-only tools to look at the
+server, asks the AI model for the root cause, then sends the answer to AWS SNS
+(email) if SNS_TOPIC_ARN is set, or just prints it.
+The agent only SUGGESTS a fix. A human runs it.
+"""
+import os
+import re
+import threading
+
+import boto3
+import docker
+from flask import Flask, jsonify, request
+from strands import Agent, tool
+from strands.models.ollama import OllamaModel
+
+ALLOWED_CONTAINERS = {"incident-app", "incident-nginx"}
+OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://ollama:11434")
+MODEL_ID = os.getenv("MODEL_ID", "llama3.2:3b")
+SNS_TOPIC_ARN = os.getenv("SNS_TOPIC_ARN", "")
+
+SYSTEM_PROMPT = (
+    "You are a Linux and Docker incident helper for support engineers. "
+    "An alert will be given. Use your tools to collect evidence (logs, container "
+    "details, disk, memory). Never guess: base the answer on tool output. "
+    "Reply in exactly three parts: CAUSE (one sentence), EVIDENCE (quote the "
+    "important log lines), FIX (one or two commands a human can run). "
+    "You cannot run fixes yourself."
+)
+
+app = Flask(__name__)
+docker_client = docker.from_env()
+
+
+def mask(text):
+    """Hide passwords, tokens and email addresses before the AI sees the text."""
+    text = re.sub(r"(?i)(password|passwd|token|secret|api[_-]?key)\s*[=:]\s*\S+", r"\1=***", text)
+    text = re.sub(r"[\w.+-]+@[\w-]+\.[\w.-]+", "***@***", text)
+    return text
+
+
+@tool
+def get_container_logs(name: str) -> str:
+    """Return the last 100 log lines of a container. Allowed names: incident-app, incident-nginx."""
+    if name not in ALLOWED_CONTAINERS:
+        return "Not allowed. Use one of: " + ", ".join(sorted(ALLOWED_CONTAINERS))
+    try:
+        logs = docker_client.containers.get(name).logs(tail=100).decode("utf-8", errors="replace")
+    except Exception as err:
+        return "Could not read logs: %s" % err
+    return mask(logs)
+
+
+@tool
+def container_details(name: str) -> str:
+    """Return state, exit code, restart count and whether the container was OOM killed."""
+    if name not in ALLOWED_CONTAINERS:
+        return "Not allowed. Use one of: " + ", ".join(sorted(ALLOWED_CONTAINERS))
+    try:
+        c = docker_client.containers.get(name)
+    except Exception as err:
+        return "Container not found: %s" % err
+    state = c.attrs["State"]
+    return "status=%s exit_code=%s oom_killed=%s restarts=%s error=%s" % (
+        state.get("Status"), state.get("ExitCode"), state.get("OOMKilled"),
+        c.attrs.get("RestartCount"), state.get("Error") or "none")
+
+
+@tool
+def container_status() -> str:
+    """List every container on the host with its status."""
+    return "\n".join("%s: %s" % (c.name, c.status) for c in docker_client.containers.list(all=True))
+
+
+@tool
+def check_disk() -> str:
+    """Return disk usage of the server."""
+    import shutil
+    total, used, free = shutil.disk_usage("/")
+    return "disk total=%d GB used=%d GB free=%d GB (%d%% used)" % (
+        total // 2**30, used // 2**30, free // 2**30, used * 100 // total)
+
+
+@tool
+def check_memory() -> str:
+    """Return memory usage of the server."""
+    info = {}
+    with open("/proc/meminfo") as f:
+        for line in f:
+            key, value = line.split(":")
+            info[key] = int(value.split()[0]) // 1024  # MB
+    return "memory total=%d MB available=%d MB" % (info["MemTotal"], info["MemAvailable"])
+
+
+def build_agent():
+    # a new agent for every alert, so old alerts do not mix into the new one
+    model = OllamaModel(host=OLLAMA_HOST, model_id=MODEL_ID)
+    return Agent(model=model, system_prompt=SYSTEM_PROMPT,
+                 tools=[get_container_logs, container_details, container_status, check_disk, check_memory])
+
+
+def handle(summary):
+    try:
+        answer = str(build_agent()("Alert: " + summary + ". Find the root cause with your tools."))
+    except Exception as err:
+        answer = "The AI could not answer (%s). Please check the server by hand." % err
+
+    message = "ALERT: %s\n\nAI ANALYSIS (verify before you act):\n%s" % (summary, answer)
+    print(message, flush=True)
+
+    if SNS_TOPIC_ARN:
+        try:
+            subject = re.sub(r"\s+", " ", "Incident: " + summary)[:90]
+            boto3.client("sns").publish(TopicArn=SNS_TOPIC_ARN, Subject=subject, Message=message)
+        except Exception as err:
+            print("SNS publish failed:", err, flush=True)
+
+
+@app.route("/alert", methods=["POST"])
+def alert():
+    data = request.get_json(force=True, silent=True) or {}
+    parts = []
+    for a in data.get("alerts", []):
+        if a.get("status") != "firing":
+            continue
+        name = a.get("labels", {}).get("alertname", "unknown")
+        note = a.get("annotations", {}).get("summary", "")
+        parts.append("%s - %s" % (name, note))
+    if parts:
+        threading.Thread(target=handle, args=("; ".join(parts),), daemon=True).start()
+    return jsonify(received=len(parts))
+
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=8000)</pre></div>
+<div class="why"><p>Each <code>@tool</code> function is one check the AI may call. They are <b>read-only</b> and fixed, so the AI can look but cannot change anything. Container names are checked against an allowed list, and secrets are masked before the AI reads the text.</p></div>
+<div class="skip"><p>A tool that runs any command the AI writes is a security hole. Unmasked logs may send passwords to a model. Answering in the web request would time out, and Alertmanager would send the same alert again and again.</p></div>
+<div class="warn"><p>Strands is a young library and changes often. Before you run this, read the current Ollama example at <b>strandsagents.com</b> and adjust the import or the <code>OllamaModel(...)</code> arguments if they differ. Pin the versions you got working with <code>pip freeze</code>.</p></div>
+</div>
+
+<div class="step">
+<h3><span class="n">12.3</span>Add the agent to Compose and start it</h3>
+<div class="do"><pre>  agent:
+    build: ./agent
+    container_name: incident-agent
+    profiles: ["ai"]
+    ports:
+      - "127.0.0.1:8000:8000"       <i># only your own machine can call it</i>
+    environment:
+      - OLLAMA_HOST=http://ollama:11434
+      - MODEL_ID=llama3.2:3b
+      - SNS_TOPIC_ARN=${SNS_TOPIC_ARN:-}
+      - AWS_ACCESS_KEY_ID=${AGENT_AWS_ACCESS_KEY_ID:-}
+      - AWS_SECRET_ACCESS_KEY=${AGENT_AWS_SECRET_ACCESS_KEY:-}
+      - AWS_DEFAULT_REGION=ap-south-1
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    depends_on:
+      - ollama
+    restart: unless-stopped</pre>
+<pre>docker compose --profile monitoring --profile ai up -d --build
+docker ps</pre></div>
+<div class="why"><p>The agent needs the Docker socket to read container logs.</p></div>
+<div class="warn"><p><b>Security note:</b> access to <code>docker.sock</code> is powerful (root-level on the host). It is acceptable for a lab because the agent only runs fixed read functions. In a real company you would put a "Docker socket proxy" in front of it. Mention this in your README as a known limitation.</p></div>
+</div>
+
+<div class="step">
+<h3><span class="n">12.4</span>Test with a fake alert, then with a real one</h3>
+<div class="do"><pre><i># fake alert, same shape that Alertmanager sends</i>
+curl -X POST http://localhost:8000/alert -H "Content-Type: application/json" \
+  -d '{"alerts":[{"status":"firing","labels":{"alertname":"AppDown"},"annotations":{"summary":"incident-app is not answering"}}]}'
+
+docker logs -f incident-agent         <i># wait 30-90 s for the answer</i>
+
+<i># real alert:</i>
+docker stop incident-app              <i># wait about 1 minute, watch the agent log</i>
+docker start incident-app</pre></div>
+<div class="see"><p>The log prints <b>ALERT</b> and then <b>AI ANALYSIS</b> with CAUSE / EVIDENCE / FIX. For a stopped container a good answer says the container status is "exited" and suggests <code>docker start incident-app</code>. A 3B model can be wrong or vague: compare it with <code>docker ps -a</code> and <code>docker logs</code> yourself. Writing down where it was wrong is valuable.</p></div>
+<div class="skip"><p>If you do not verify, you cannot tell a correct answer from a confident wrong one, and an interviewer will ask exactly that.</p></div>
+</div>
+</section>
+
+<!-- ============ PHASE 13 ============ -->
+<section class="phase" id="p13" style="--c:#c2185b">
+<h2>Phase 13 &ndash; SNS, Lambda, S3 with Terraform</h2>
+<div class="intro"><p><b>Goal:</b> the AI answer must reach you outside the laptop. SNS emails it, and a small Lambda function saves every incident report to S3 as a file. All of it is created by Terraform and stays inside the free usage.</p></div>
+
+<figure>
+<svg viewBox="0 0 1000 170" width="100%" role="img" aria-label="SNS Lambda S3">
+<rect width="1000" height="170" fill="#f8fafc" rx="10"/>
+<g font-size="13" font-weight="700" fill="#fff" text-anchor="middle">
+<rect x="20" y="55" width="170" height="60" rx="10" fill="#6a1b9a"/><text x="105" y="82">AI agent</text><text x="105" y="100" font-size="11" font-weight="400">limited IAM user</text>
+<rect x="260" y="55" width="170" height="60" rx="10" fill="#e91e63"/><text x="345" y="82">SNS topic</text><text x="345" y="100" font-size="11" font-weight="400">incident-answers</text>
+<rect x="540" y="15" width="170" height="50" rx="10" fill="#c2185b"/><text x="625" y="46">Your email</text>
+<rect x="540" y="105" width="170" height="50" rx="10" fill="#f57c00"/><text x="625" y="136">Lambda (128 MB)</text>
+<rect x="790" y="105" width="190" height="50" rx="10" fill="#558b2f"/><text x="885" y="136">S3 reports/ file</text>
+</g>
+<g stroke="#475569" stroke-width="2.5" marker-end="url(#ah)" fill="none"><line x1="190" y1="85" x2="258" y2="85"/><line x1="430" y1="75" x2="538" y2="45"/><line x1="430" y1="95" x2="538" y2="125"/><line x1="710" y1="130" x2="788" y2="130"/></g>
+<text x="225" y="76" font-size="11" fill="#475569" text-anchor="middle">publish</text>
+</svg>
+<figcaption>Figure 13.1 &ndash; The AWS side of the project.</figcaption>
+</figure>
+
+<div class="step">
+<h3><span class="n">13.1</span>Write the Terraform and the Lambda code</h3>
+<div class="do"><p>Create a <b>separate</b> folder <code>aws-alerts</code> (its own state, so destroying the EC2 server never deletes your alerts):</p>
+<div class="fname">aws-alerts/lambda/save_report.py</div>
+<pre class="file">import datetime
+import os
+
+import boto3
+
+s3 = boto3.client("s3")
+
+
+def handler(event, context):
+    """Called by SNS. Saves each message as a text file in S3."""
+    for record in event["Records"]:
+        subject = record["Sns"].get("Subject") or "incident"
+        message = record["Sns"]["Message"]
+        stamp = datetime.datetime.utcnow().strftime("%Y-%m-%d_%H-%M-%S")
+        key = "reports/%s.txt" % stamp
+        s3.put_object(Bucket=os.environ["BUCKET"], Key=key, Body=(subject + "\n\n" + message).encode("utf-8"))
+    return {"saved": True}</pre>
+<div class="fname">aws-alerts/main.tf</div>
+<pre class="file">terraform {
+  required_providers {
+    aws = {
+      source = "hashicorp/aws"
+    }
+  }
+}
+
+provider "aws" {
+  region = "ap-south-1"
+}
+
+variable "alert_email" {
+  description = "Email that receives the AI incident answers"
+  type        = string
+}
+
+# 1. SNS topic + email
+resource "aws_sns_topic" "answers" {
+  name = "incident-answers"
+}
+
+resource "aws_sns_topic_subscription" "email" {
+  topic_arn = aws_sns_topic.answers.arn
+  protocol  = "email"
+  endpoint  = var.alert_email
+}
+
+# 2. S3 bucket for the reports
+resource "aws_s3_bucket" "reports" {
+  bucket_prefix = "incident-reports-"
+  force_destroy = true
+}
+
+# 3. Lambda that saves reports
+data "archive_file" "lambda_zip" {
+  type        = "zip"
+  source_file = "${path.module}/lambda/save_report.py"
+  output_path = "${path.module}/lambda.zip"
+}
+
+resource "aws_iam_role" "lambda" {
+  name = "incident-report-lambda-role"
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect    = "Allow"
+      Action    = "sts:AssumeRole"
+      Principal = { Service = "lambda.amazonaws.com" }
+    }]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "logs" {
+  role       = aws_iam_role.lambda.name
+  policy_arn = "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+}
+
+resource "aws_iam_role_policy" "write_reports" {
+  name = "write-reports"
+  role = aws_iam_role.lambda.id
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect   = "Allow"
+      Action   = "s3:PutObject"
+      Resource = "${aws_s3_bucket.reports.arn}/*"
+    }]
+  })
+}
+
+resource "aws_lambda_function" "save" {
+  function_name    = "save-incident-report"
+  role             = aws_iam_role.lambda.arn
+  runtime          = "python3.12"
+  handler          = "save_report.handler"
+  filename         = data.archive_file.lambda_zip.output_path
+  source_code_hash = data.archive_file.lambda_zip.output_base64sha256
+  timeout          = 10
+  memory_size      = 128
+
+  environment {
+    variables = {
+      BUCKET = aws_s3_bucket.reports.bucket
+    }
+  }
+}
+
+resource "aws_lambda_permission" "from_sns" {
+  statement_id  = "AllowSNS"
+  action        = "lambda:InvokeFunction"
+  function_name = aws_lambda_function.save.function_name
+  principal     = "sns.amazonaws.com"
+  source_arn    = aws_sns_topic.answers.arn
+}
+
+resource "aws_sns_topic_subscription" "lambda" {
+  topic_arn = aws_sns_topic.answers.arn
+  protocol  = "lambda"
+  endpoint  = aws_lambda_function.save.arn
+}
+
+# 4. A user that can ONLY publish to this topic (used by the AI agent)
+resource "aws_iam_user" "agent" {
+  name = "incident-agent"
+}
+
+resource "aws_iam_user_policy" "agent_publish" {
+  name = "publish-to-answers-topic"
+  user = aws_iam_user.agent.name
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect   = "Allow"
+      Action   = "sns:Publish"
+      Resource = aws_sns_topic.answers.arn
+    }]
+  })
+}
+
+output "sns_topic_arn" {
+  value = aws_sns_topic.answers.arn
+}
+
+output "reports_bucket" {
+  value = aws_s3_bucket.reports.bucket
+}</pre></div>
+<div class="why"><p>SNS is a "post office": one message in, many receivers out (email and Lambda). Lambda runs a few lines of code without a server. S3 keeps the files. The roles give <b>least privilege</b>: the Lambda can only write to one bucket, and the agent's user can only publish to one topic.</p></div>
+<div class="skip"><p>Without SNS/S3 the answer exists only in the laptop's log and is lost. With broad permissions, a leaked agent key could do real damage.</p></div>
+</div>
+
+<div class="step">
+<h3><span class="n">13.2</span>Create it, confirm the email, make a key for the agent</h3>
+<div class="do"><pre>cd ~/devops-project/aws-alerts
+terraform init
+terraform apply -var="alert_email=YOUR_EMAIL"
+<i># note the two outputs: sns_topic_arn and reports_bucket</i></pre>
+<ol><li><b>Open your email</b> and click <b>Confirm subscription</b> in the AWS message (check spam).</li>
+<li>AWS Console &rarr; <b>IAM &rarr; Users &rarr; incident-agent &rarr; Security credentials &rarr; Create access key</b> &rarr; use case <b>Application running outside AWS</b>.</li>
+<li>Open <code>~/devops-project/.env</code> and add (never commit this file):</li></ol>
+<pre>SNS_TOPIC_ARN=the_arn_from_terraform
+AGENT_AWS_ACCESS_KEY_ID=key_id_of_incident-agent
+AGENT_AWS_SECRET_ACCESS_KEY=secret_of_incident-agent</pre>
+<p>Also add <code>*.zip</code> to <code>.gitignore</code> (Terraform builds <code>lambda.zip</code>).</p></div>
+<div class="why"><p>An unconfirmed email subscription gets nothing. A separate limited key means the agent never holds your admin keys.</p></div>
+<div class="skip"><p>No confirmation = no emails. Using the admin <code>aws configure</code> keys inside the agent would give a log-reading AI full AWS power.</p></div>
+</div>
+
+<div class="step">
+<h3><span class="n">13.3</span>Test the AWS side alone, then end to end</h3>
+<div class="do"><pre>aws sns publish --topic-arn SNS_TOPIC_ARN --subject "test" --message "hello from the CLI"
+aws s3 ls s3://REPORTS_BUCKET/reports/
+
+<i># now with the agent:</i>
+cd ~/devops-project
+docker compose --profile monitoring --profile ai up -d
+docker stop incident-app          <i># wait ~2 minutes</i>
+docker start incident-app</pre></div>
+<div class="see"><p>You get an email with the AI analysis, and a new <code>.txt</code> report appears in the S3 bucket (Console &rarr; S3 &rarr; your bucket &rarr; reports/). That is the whole loop working.</p></div>
+<div class="tip"><p>No email? Check, in order: subscription confirmed, <code>docker logs incident-agent</code> for "SNS publish failed", the three values in <code>.env</code>, and that you restarted the agent after editing <code>.env</code>.</p></div>
+</div>
+</section>
+
+<!-- ============ PHASE 14 ============ -->
+<section class="phase" id="p14" style="--c:#b71c1c">
+<h2>Phase 14 &ndash; Failure tests and the demo</h2>
+<div class="intro"><p><b>Goal:</b> prove the project works, and measure it honestly. For each failure: <b>solve it by hand first</b>, then compare with the AI answer.</p></div>
+
+<div class="step">
+<h3><span class="n">14.1</span>The five failure tests</h3>
+<div class="do"><table style="--c:#b71c1c">
+<tr><th>#</th><th>Failure</th><th>How to cause it</th><th>Alert</th><th>Check by hand</th><th>Fix</th></tr>
+<tr><td>1</td><td>Container stopped</td><td><code>docker stop incident-app</code></td><td>AppDown</td><td><code>docker ps -a</code></td><td><code>docker start incident-app</code></td></tr>
+<tr><td>2</td><td>Disk filling</td><td>Open <code>/break/disk</code> three times (3 x 200 MB)</td><td>DataDirBig</td><td><code>docker logs incident-app</code>, <code>docker exec incident-app du -sh /data</code></td><td><code>/break/clean</code> or delete the junk files</td></tr>
+<tr><td>3</td><td>Wrong setting (crash loop)</td><td>In <code>docker-compose.yml</code> set <code>DATA_DIR=/proc/nothing</code> for the app, then <code>docker compose up -d</code></td><td>AppDown</td><td><code>docker logs</code> shows a folder error; <code>docker ps</code> shows restarting</td><td>Restore the setting, <code>docker compose up -d</code></td></tr>
+<tr><td>4</td><td>Out of memory</td><td>Open <code>/break/memory</code> 4 or 5 times (limit is 256 MB)</td><td>HighContainerMemory (may flicker)</td><td>Logs say a worker was killed (SIGKILL); <code>docker stats</code></td><td><code>/break/clean</code>, restart app, raise the limit</td></tr>
+<tr><td>5</td><td>Port already in use</td><td><code>docker compose stop nginx</code>, run <code>docker run -d --name blocker -p 80:80 nginx:alpine</code>, then <code>docker compose up -d nginx</code></td><td>none (the start command fails)</td><td>The error "port is already allocated"; <code>docker ps</code>; on Linux <code>ss -tulpn</code></td><td><code>docker rm -f blocker</code>, start nginx. Call the agent by hand with <code>/alert</code></td></tr>
+</table></div>
+<div class="why"><p>Real failures look like these. Doing each one by hand first proves you can work without the AI, which is exactly what interviewers test.</p></div>
+<div class="skip"><p>Without tests, "the AI helps" is only a claim. With them you have numbers and real examples.</p></div>
+</div>
+
+<div class="step">
+<h3><span class="n">14.2</span>Fill in this table for your README</h3>
+<div class="do"><table style="--c:#b71c1c">
+<tr><th>Test</th><th>Time to find the cause by hand</th><th>Time until the AI email</th><th>AI cause correct? (yes / partly / no)</th><th>What the AI got wrong</th></tr>
+<tr><td>1 Container stopped</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>2 Disk filling</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>3 Wrong setting</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>4 Out of memory</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>5 Port in use</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+</table>
+<p>Write only your <b>real</b> results. A line like "the AI was right in 3 of 5 tests and vague in 2" is more convincing than a perfect score.</p></div>
+</div>
+
+<div class="step">
+<h3><span class="n">14.3</span>Capture the proof</h3>
+<div class="do"><ul>
+<li>Screenshots: the green GitHub Actions run, Docker Hub tags, Jenkins console output (deploy and rollback), Grafana dashboard, Prometheus alert firing, the AI email, the S3 report file.</li>
+<li>A 3-5 minute <b>screen recording</b> (on Ubuntu: Ctrl+Alt+Shift+R starts the built-in GNOME screen recorder, or use OBS Studio): push a change &rarr; pipeline &rarr; live; break the app &rarr; alert &rarr; AI email &rarr; you fix it by hand.</li>
+<li>Hide your account ID, email and any IP you do not want public before sharing.</li></ul></div>
+<div class="why"><p>A running server cannot stay up for free, so the recording is how recruiters see your project working.</p></div>
+</div>
+</section>
+
+<!-- ============ PHASE 15 ============ -->
+<section class="phase" id="p15" style="--c:#37474f">
+<h2>Phase 15 &ndash; Finish: README, resume, interview, cleanup</h2>
+
+<div class="step">
+<h3><span class="n">15.1</span>Write the README</h3>
+<div class="do"><ol>
+<li>Title and a 3-line summary of the problem you solve.</li>
+<li>The architecture picture (take Figure 0.1 as a base and redraw it in your own words).</li>
+<li>Tools table: what each tool does and why you chose it.</li>
+<li>How to run it on a laptop, step by step.</li>
+<li>The pipeline explained (CI with Actions, CD with Jenkins, rollback).</li>
+<li>Screenshots and the demo video link.</li>
+<li>Your failure-test table (real numbers).</li>
+<li><b>Limitations:</b> small model can be wrong, Docker socket access, port 22 open for CI, Compose not Kubernetes.</li>
+<li>Cost: how you kept it free, and the <code>terraform destroy</code> habit.</li></ol></div>
+<div class="why"><p>Most recruiters read only the README. It decides whether they open the code.</p></div>
+</div>
+
+<div class="step">
+<h3><span class="n">15.2</span>Resume lines (change the words to match what you really did)</h3>
+<div class="do"><ul>
+<li>Built a CI/CD pipeline with <b>GitHub Actions</b> (build, <b>Trivy</b> scan, push to <b>Docker Hub</b>) and <b>Jenkins</b> (deploy with health check and automatic rollback) for a Dockerized Flask app on <b>AWS EC2</b>.</li>
+<li>Provisioned EC2, security groups, IAM roles, SNS, Lambda and S3 with <b>Terraform</b>.</li>
+<li>Set up <b>Nginx</b>, <b>Prometheus</b>, Alertmanager and <b>Grafana</b> with alert rules; wrote Bash health checks, cron, logrotate and a systemd service on Ubuntu.</li>
+<li>Developed an <b>AI incident agent</b> (Strands Agents + Ollama) with read-only tools that reads container logs and emails the likely cause and fix; tested on 5 failure scenarios (<b>write your real result here</b>).</li></ul></div>
+<div class="warn"><p>Remove any tool you did not finish. If you skipped Jenkins rollback, do not list it.</p></div>
+</div>
+
+<div class="step">
+<h3><span class="n">15.3</span>Questions to practise out loud</h3>
+<div class="do"><table style="--c:#37474f">
+<tr><th>Question</th><th>Short honest answer</th></tr>
+<tr><td>What problem does it solve?</td><td>Finding the cause of an incident takes long. Alerts say what failed, not why. The agent gives a first clue and the fix command; a human verifies.</td></tr>
+<tr><td>Why two CI/CD tools?</td><td>Actions builds and scans (free, no server). Jenkins deploys and rolls back, and many companies run Jenkins themselves.</td></tr>
+<tr><td>Why Docker Compose, not Kubernetes?</td><td>One server. Kubernetes adds cost and work with no benefit at this size. I would learn it next.</td></tr>
+<tr><td>What does Trivy do?</td><td>Scans the image for known vulnerabilities and fails the pipeline on a critical one.</td></tr>
+<tr><td>How do you keep secrets safe?</td><td>GitHub Secrets and Jenkins credentials, <code>.env</code> in <code>.gitignore</code>, IAM user with one permission, masking in the agent.</td></tr>
+<tr><td>What is Terraform state?</td><td>A file where Terraform remembers what it created. Mine is local; a team would keep it in S3 with locking.</td></tr>
+<tr><td>How does rollback work?</td><td>Every release has an image tag. deploy.sh remembers the running tag, health-checks the new one, and redeploys the old tag if it fails.</td></tr>
+<tr><td>The disk is full. What do you do?</td><td><code>df -h</code>, then <code>du -sh</code> to find the big folder, check logs and Docker (<code>docker system df</code>), clean or rotate, restart the service.</td></tr>
+<tr><td>A container keeps restarting?</td><td><code>docker ps -a</code>, <code>docker logs</code>, <code>docker inspect</code> (exit code, OOMKilled), fix the cause.</td></tr>
+<tr><td>What if the AI is wrong?</td><td>It only suggests. The alert shows the evidence, a human checks before acting, and I recorded where it was wrong.</td></tr>
+<tr><td>What would you improve?</td><td>HTTPS with a domain, secrets in a vault, Docker socket proxy, self-hosted runner instead of open SSH, a larger model, Kubernetes.</td></tr>
+<tr><td>Explain a Git merge conflict.</td><td>Two branches changed the same line. Git marks both versions, I keep the right one, commit the merge.</td></tr>
+</table></div>
+</div>
+
+<div class="step">
+<h3><span class="n">15.4</span>Clean up so nothing costs money</h3>
+<div class="do"><pre>cd ~/devops-project/terraform
+terraform destroy -var="key_name=incident-key" -var="my_ip=0.0.0.0/0"
+
+cd ~/devops-project/aws-alerts
+terraform destroy -var="alert_email=YOUR_EMAIL"      <i># only when you are fully finished</i>
+
+cd ~/devops-project
+docker compose --profile monitoring --profile ai down
+docker stop jenkins</pre>
+<ol><li>AWS Console: check <b>EC2 &rarr; Instances, Volumes, Elastic IPs</b> are empty, and the S3 and Lambda pages are empty.</li>
+<li>IAM: delete the access keys of <code>terraform-user</code> and <code>incident-agent</code> when you finish the project.</li>
+<li>Next day, look at <b>Billing</b> to confirm 0 charges.</li></ol></div>
+<div class="why"><p>Terraform removes exactly what it created, so cleanup is one command. A leftover volume or IP is the usual surprise charge.</p></div>
+<div class="skip"><p>A forgotten server keeps using free-tier hours or credits, then real money.</p></div>
+</div>
+</section>
+
+<!-- ============ APPENDIX ============ -->
+<section class="phase" id="pa" style="--c:#546e7a">
+<h2>Appendix &ndash; Errors, cheat sheets, final folder</h2>
+
+<div class="card">
+<h3 style="margin-top:0">Common errors and what to do</h3>
+<table style="--c:#546e7a">
+<tr><th>You see</th><th>Likely cause</th><th>Fix</th></tr>
+<tr><td><code>permission denied ... /var/run/docker.sock</code> or cannot connect to the daemon</td><td>Your user is not in the docker group, or the service is stopped</td><td><code>sudo usermod -aG docker $USER</code>, then log out and in; <code>sudo systemctl start docker</code></td></tr>
+<tr><td><code>port is already allocated</code></td><td>Another program or container uses the port</td><td><code>docker ps</code>, stop the other one, or change the left number in <code>ports</code></td></tr>
+<tr><td>GitHub Actions: login step fails</td><td>Wrong or missing secret</td><td>Check <code>DOCKERHUB_USER</code> / <code>DOCKERHUB_TOKEN</code> spelling and token permission</td></tr>
+<tr><td>Trivy step is red</td><td>A critical vulnerability in the image</td><td>Read the table in the log, update the base image or library, push again</td></tr>
+<tr><td>SSH deploy: <code>i/o timeout</code></td><td>Port 22 closed to GitHub</td><td>Step 6.2</td></tr>
+<tr><td><code>Permission denied (publickey)</code></td><td>Wrong or incomplete key in the secret / Jenkins credential</td><td>Paste the whole <code>.pem</code> including BEGIN and END lines; username must be <code>ubuntu</code></td></tr>
+<tr><td><code>UNPROTECTED PRIVATE KEY FILE</code></td><td><code>.pem</code> readable by others</td><td><code>chmod 400</code> in step 5.2</td></tr>
+<tr><td><code>manifest unknown</code></td><td>The image tag does not exist on Docker Hub</td><td>Check Docker Hub &rarr; Tags; step 7.7 for <code>v1.0.0</code></td></tr>
+<tr><td>Terraform: <code>no valid credential sources</code></td><td><code>aws configure</code> not done</td><td>Step 5.1; check <code>aws sts get-caller-identity</code></td></tr>
+<tr><td>Terraform: <code>InvalidKeyPair.NotFound</code></td><td>Key pair name or region differs</td><td>Create it in ap-south-1 with the same name</td></tr>
+<tr><td>Prometheus target DOWN</td><td>Wrong name or port in prometheus.yml; container not started</td><td>Check <code>docker ps</code> and the target address</td></tr>
+<tr><td>Agent answer takes minutes / is empty</td><td>Model still loading, or Docker has too little memory</td><td>Give Docker 6 GB, wait for the first load, check <code>docker logs incident-ollama</code></td></tr>
+<tr><td>Agent log: tool calling error</td><td>Model has no tool support, or Strands syntax changed</td><td>Use <code>llama3.2:3b</code>; compare with the Strands docs</td></tr>
+<tr><td>No email arrives</td><td>Subscription not confirmed, or wrong keys in <code>.env</code></td><td>Step 13.2 and the tip in 13.3</td></tr>
+<tr><td>Jenkins: <code>ssh: not found</code></td><td>The Jenkins image has no OpenSSH client</td><td>Build a small custom Jenkins image that installs <code>openssh-client</code></td></tr>
+</table>
+</div>
+
+<div class="two">
+<div class="card">
+<h3 style="margin-top:0">Git cheat sheet</h3>
+<pre>git status
+git add .
+git commit -m "message"
+git push
+git pull
+git checkout -b NAME
+git checkout main
+git log --oneline -10
+git diff
+git tag v1.0.0
+git push origin v1.0.0
+git revert COMMIT_ID</pre>
+</div>
+<div class="card">
+<h3 style="margin-top:0">Docker cheat sheet</h3>
+<pre>docker ps -a
+docker logs --tail 50 NAME
+docker exec -it NAME sh
+docker inspect NAME
+docker stats
+docker compose up -d --build
+docker compose down
+docker compose logs -f SERVICE
+docker system df
+docker system prune</pre>
+</div>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">Final folder layout</h3>
+<pre>Devops Project/
+├── app/                         Flask app (v1, then v2)
+│   ├── app.py   templates/   static/   requirements.txt   Dockerfile
+├── agent/                       AI agent (agent.py, Dockerfile, requirements.txt)
+├── nginx/default.conf
+├── monitoring/                  prometheus.yml, alerts.yml, alertmanager.yml
+├── scripts/                     setup-server.sh, deploy.sh, health-check.sh
+├── terraform/main.tf            EC2 + security group
+├── aws-alerts/                  SNS + Lambda + S3 (main.tf, lambda/save_report.py)
+├── .github/workflows/ci.yml     GitHub Actions
+├── Jenkinsfile                  Jenkins deploy + rollback
+├── docker-compose.yml           app, nginx  (+ profiles: monitoring, ai)
+├── .env.example   .gitignore   README.md</pre>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">Known limits of this guide</h3>
+<ul>
+<li>Only version 1 exists as tested files. Everything from Phase 7 onwards is code given here, <b>not yet run</b>, so some commands may need a small fix on your machine.</li>
+
+<li>A 3B model is weaker than a cloud model. Treat its answer as a first clue.</li>
+<li>Check the official docs of Strands Agents, Jenkins and Terraform when a command differs from this guide, because these tools change often.</li>
+</ul>
+</div>
+
+<p class="footer">DevOps Incident Helper &ndash; step-by-step guide &bull; written for a fresher &bull; December 2026</p>
+</section>
+
+</div>
+</body>
+</html>

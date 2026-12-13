@@ -1,0 +1,37 @@
+body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f8; color: #222; }
+
+/* v1 = green header. In v2 change this colour to blue so the new version is easy to see */
+header { background: #2e7d32; color: #fff; padding: 18px 28px; }
+header h1 { margin: 0; font-size: 22px; }
+.badge { background: #fff; color: #2e7d32; border-radius: 12px; padding: 2px 10px; font-size: 14px; margin-left: 10px; }
+
+main { padding: 20px 28px; max-width: 1000px; margin: auto; }
+
+.cards { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+.card { background: #fff; padding: 12px 16px; border-radius: 6px; flex: 1; min-width: 130px; box-shadow: 0 1px 3px #0002; }
+.card span { display: block; font-size: 13px; color: #666; }
+.card b { font-size: 22px; }
+
+.box { background: #fff; padding: 14px 18px; border-radius: 6px; margin-bottom: 18px; box-shadow: 0 1px 3px #0002; }
+.box h2 { margin: 0 0 10px; font-size: 17px; }
+
+form.add { display: flex; gap: 8px; flex-wrap: wrap; }
+input { padding: 8px; border: 1px solid #bbb; border-radius: 4px; }
+button { padding: 8px 14px; border: 0; border-radius: 4px; background: #2e7d32; color: #fff; cursor: pointer; }
+button.small { padding: 4px 10px; font-size: 13px; }
+button.danger { background: #c62828; }
+
+table { border-collapse: collapse; width: 100%; }
+th, td { padding: 9px 10px; border-bottom: 1px solid #e3e3e3; text-align: left; }
+th { background: #eceff1; }
+td.actions { display: flex; gap: 6px; }
+td.actions form { margin: 0; }
+
+.status { padding: 2px 8px; border-radius: 10px; font-size: 13px; }
+.s-pending { background: #fff3cd; }
+.s-packed { background: #d6e4ff; }
+.s-out-for-delivery { background: #ffe0b2; }
+.s-delivered { background: #c8e6c9; }
+
+.note { font-size: 13px; color: #666; }
+.break a { color: #c62828; margin-right: 10px; }

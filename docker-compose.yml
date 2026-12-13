@@ -1,0 +1,21 @@
+services:
+  app:
+    build: ./app                                     # used on the laptop: docker compose up --build
+    image: ${DOCKERHUB_USER}/incident-app:${IMAGE_TAG:-latest}   # used on the server
+    container_name: incident-app
+    ports:
+      - "80:5000"
+    environment:
+      - APP_VERSION=${APP_VERSION:-v1}   # the deploy step sets this to the version being deployed
+      - ENABLE_BREAK=true        # turn the failure demo routes on (set false for real use)
+    volumes:
+      - app-data:/data           # keeps the database after a restart
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"          # stops the log file from filling the disk
+        max-file: "3"
+
+volumes:
+  app-data:

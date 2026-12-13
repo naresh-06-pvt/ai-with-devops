@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Store Orders Dashboard {{ version }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Store Orders Dashboard <span class="badge">{{ version }}</span></h1>
+  </header>
+
+  <main>
+    <section class="cards">
+      <div class="card"><span>Total orders</span><b>{{ orders|length }}</b></div>
+      <div class="card"><span>Pending</span><b>{{ summary['Pending'] }}</b></div>
+      <div class="card"><span>Out for delivery</span><b>{{ summary['Out for delivery'] }}</b></div>
+      <div class="card"><span>Delivered</span><b>{{ summary['Delivered'] }}</b></div>
+      <div class="card"><span>Revenue (Rs)</span><b>{{ "%.2f"|format(revenue) }}</b></div>
+    </section>
+
+    <section class="box">
+      <h2>Add new order</h2>
+      <form method="post" action="{{ url_for('add_order') }}" class="add">
+        <input name="customer" placeholder="Customer name" required>
+        <input name="items" type="number" min="1" placeholder="Items" required>
+        <input name="total" type="number" min="1" step="0.01" placeholder="Total (Rs)" required>
+        <button type="submit">Add order</button>
+      </form>
+    </section>
+
+    <section class="box">
+      <h2>Orders</h2>
+      <table>
+        <tr><th>Order</th><th>Customer</th><th>Items</th><th>Total (Rs)</th><th>Status</th><th>Action</th></tr>
+        {% for o in orders %}
+        <tr>
+          <td>#{{ o['id'] }}</td>
+          <td>{{ o['customer'] }}</td>
+          <td>{{ o['items'] }}</td>
+          <td>{{ "%.2f"|format(o['total']) }}</td>
+          <td><span class="status s-{{ o['status']|replace(' ', '-')|lower }}">{{ o['status'] }}</span></td>
+          <td class="actions">
+            {% if o['status'] != 'Delivered' %}
+            <form method="post" action="{{ url_for('next_status', order_id=o['id']) }}">
+              <button class="small">Next step</button>
+            </form>
+            {% endif %}
+            <form method="post" action="{{ url_for('delete_order', order_id=o['id']) }}">
+              <button class="small danger">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6">No orders yet.</td></tr>
+        {% endfor %}
+      </table>
+    </section>
+
+    <p class="note">Demo data only. <a href="/health">Health check</a> | <a href="/api/orders">JSON</a></p>
+
+    {% if break_enabled %}
+    <p class="note break">Failure demo:
+      <a href="/break/disk">fill disk</a>
+      <a href="/break/memory">use memory</a>
+      <a href="/break/crash">crash app</a>
+      <a href="/break/clean">clean up</a>
+    </p>
+    {% endif %}
+  </main>
+</body>
+</html>

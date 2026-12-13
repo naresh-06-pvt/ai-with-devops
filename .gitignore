@@ -1,0 +1,11 @@
+.env
+*.pem
+__pycache__/
+*.pyc
+data/
+
+# terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform.tfvars
