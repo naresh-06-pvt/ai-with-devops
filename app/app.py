@@ -1,4 +1,4 @@
-"""Store Orders Dashboard - Version 1
+"""Store Orders Dashboard - Version 2
 
 A small Flask app to manage grocery orders (fake data only).
 Orders are saved in a SQLite file, so they stay after a restart.
@@ -58,8 +58,15 @@ init_db()
 
 @app.route("/")
 def index():
+    search = request.args.get("q", "").strip()
     db = get_db()
-    orders = db.execute("SELECT * FROM orders ORDER BY id DESC").fetchall()
+    if search:
+        orders = db.execute(
+            "SELECT * FROM orders WHERE customer LIKE ? ORDER BY id DESC",
+            ("%" + search + "%",),
+        ).fetchall()
+    else:
+        orders = db.execute("SELECT * FROM orders ORDER BY id DESC").fetchall()
     db.close()
     summary = {s: sum(1 for o in orders if o["status"] == s) for s in STATUSES}
     revenue = sum(o["total"] for o in orders)
@@ -70,6 +77,7 @@ def index():
         revenue=revenue,
         version=VERSION,
         break_enabled=ENABLE_BREAK,
+        search=search,
     )
 
 
